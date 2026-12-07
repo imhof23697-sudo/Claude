@@ -1,10 +1,20 @@
 {
   "extraKnownMarketplaces": {
     "ponytail": {
-      "source": { "source": "github", "repo": "DietrichGebert/ponytail" }
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "gta6-skill": {
+      "source": {
+        "source": "github",
+        "repo": "neubauerwilli/gta6-skill"
+      }
     }
   },
   "enabledPlugins": {
-    "ponytail@ponytail": true
+    "ponytail@ponytail": true,
+    "gta6-skill@gta6-skill": true
   }
 }
