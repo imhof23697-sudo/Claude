@@ -1,0 +1,8 @@
+# Schlüssel: niemals hochladen oder teilen
+client_secret*.json
+token.json
+# Videos und Arbeitsdateien
+gta6/
+*.mp4
+*.mkv
+*.webm

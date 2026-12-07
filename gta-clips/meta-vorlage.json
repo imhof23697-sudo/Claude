@@ -1,0 +1,11 @@
+{
+  "titel": "Titel aus /gta6-skill:caption-und-hashtags (max. 100 Zeichen)",
+  "beschreibung": "Beschreibung mit Pflicht-Erwähnungen der Kampagne\n#GTA6 #Shorts",
+  "tags": ["GTA 6", "GTA6", "Shorts"],
+  "sichtbarkeit": "private",
+  "termin": null,
+  "kategorie": "20",
+  "sprache": "de",
+  "material_erlaubt": false,
+  "regel_check_bestanden": false
+}
