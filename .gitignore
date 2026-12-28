@@ -1,0 +1,5 @@
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+# 122 MB, installed separately: npx skills add https://github.com/Leonxlnx/taste-skill --skill design-taste-frontend
+.claude/skills/design-taste-frontend/
