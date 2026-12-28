@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Handwerkerofferten vergleichen und prüfen | Allesdrin</title>
+<style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+<meta name="description" content="Laden Sie 2 bis 5 Bauofferten hoch. Allesdrin zeigt, was fehlen könnte, vergleicht die Kosten und schreibt die Rückfragen. In der Beta gratis.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Allesdrin"><meta property="og:locale" content="de_CH"><meta property="og:title" content="Handwerkerofferten vergleichen und prüfen | Allesdrin"><meta property="og:description" content="Laden Sie 2 bis 5 Bauofferten hoch. Allesdrin zeigt, was fehlen könnte, vergleicht die Kosten und schreibt die Rückfragen. In der Beta gratis."><meta property="og:url" content="https://allesdrin.ch/"><meta property="og:image" content="https://allesdrin.ch/logo/vorschau.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://allesdrin.ch/#firma", "name": "Imhof Solutions", "url": "https://allesdrin.ch/", "email": "info@allesdrin.ch", "logo": "https://allesdrin.ch/logo/imhof-solutions.svg", "address": {"@type": "PostalAddress", "streetAddress": "Jurastrasse 15", "postalCode": "4242", "addressLocality": "Laufen", "addressRegion": "BL", "addressCountry": "CH"}}, {"@type": "WebSite", "@id": "https://allesdrin.ch/#website", "name": "Allesdrin", "alternateName": ["Der Bauoffertencheck", "allesdrin.ch"], "url": "https://allesdrin.ch/", "inLanguage": "de-CH", "publisher": {"@id": "https://allesdrin.ch/#firma"}}, {"@type": "WebApplication", "name": "Allesdrin", "url": "https://allesdrin.ch/", "description": "Laden Sie 2 bis 5 Bauofferten hoch. Allesdrin zeigt, was fehlen könnte, vergleicht die Kosten und schreibt die Rückfragen. In der Beta gratis.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "de-CH", "areaServed": {"@type": "Country", "name": "Schweiz"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CHF", "description": "Gratis während der Beta"}, "provider": {"@id": "https://allesdrin.ch/#firma"}}]}</script>
+<link rel="icon" href="logo/symbol.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="film/plan-p-schatten.jpg?v=2" media="(max-aspect-ratio:9/10)" fetchpriority="high">
+<link rel="preload" as="image" href="film/plan-l-schatten.jpg?v=2" media="(min-aspect-ratio:9/10)" fetchpriority="high">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="schrift/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://allesdrin.ch/">
+<style>
+@font-face{font-family:Archivo;src:url(schrift/archivo-latin-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:Archivo;src:url(schrift/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<style>
+/* Farben der Baueingabepläne: Gelb = Abbruch, Rot = neu, Schwarz = Bestand */
+:root{color-scheme:light;--gelb:#f7d117;--stein:#e7e2d8;--blatt:#fdfcf8;--ink:#1a1a17;--grau:#4a4943;--linie:#cdc7ba;--nacht:#14171c;--rot:#c9200c;--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--nacht);scroll-padding-top:80px}
+html,body{overflow-x:clip}
+body{margin:0;color:var(--ink);font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.005em}
+h1,h2,h3,p{margin:0}
+h1,h2,.mark{font-stretch:112%;font-weight:750;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,64px)}
+h3{font-size:21px;line-height:1.2;letter-spacing:-.015em}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--rot);outline-offset:3px}
+.wrap{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:650 16px/1 Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .16s cubic-bezier(.23,1,.32,1)}
+.btn:active,.go:active,.slot:active{transform:scale(.97)}
+.btn[disabled]{opacity:.55;cursor:default;transform:none}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:#3a3a34}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.num{font-variant-numeric:tabular-nums}
+.js [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity .8s var(--out),transform .8s var(--out)}
+.js [data-reveal].is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js [data-reveal]{opacity:1;transform:none}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de-CH", "mainEntity": [{"@type": "Question", "name": "Was heisst Beta?", "acceptedAnswer": {"@type": "Answer", "text": "Die Prüfung läuft, aber noch nicht viele echte Offerten sind durchgegangen. Rechnen Sie mit Fehlern und prüfen Sie wichtige Punkte selbst nach. Während der Beta ist der vollständige Bericht gratis, und es wird nichts automatisch kostenpflichtig."}}, {"@type":"Question","name":"Was ist der Unterschied zwischen automatischer Prüfung und persönlicher Durchsicht?","acceptedAnswer":{"@type":"Answer","text":"Bei der automatischen Prüfung für CHF 29.– erstellt unsere Software den Bericht. Wir kontrollieren nur Stellen, bei denen sie unsicher ist. Bei der persönlichen Durchsicht vergleicht ein ehemaliger Gesamtbauleiter jeden Punkt des Berichts mit Ihren Offerten. Sie kostet CHF 79.– für 2 bis 3 Offerten und CHF 129.– für 4 bis 5 Offerten. Beides ist erst ab Verkaufsstart kostenpflichtig."}}, {"@type":"Question","name":"Gibt es ein Angebot für Verwaltungen?","acceptedAnswer":{"@type":"Answer","text":"Ja, geplant ist ein Abo für CHF 99.– pro Monat mit unbegrenzten automatischen Prüfungen für die Liegenschaften, die Sie verwalten. Es umfasst nur die automatische Prüfung. Eine persönliche Durchsicht ist nicht dabei, unsichere Stellen sind im Bericht markiert. Das Abo ist noch nicht bestellbar. Schreiben Sie uns an info@allesdrin.ch, wenn wir Sie vormerken sollen."}}, {"@type": "Question", "name": "Wer prüft meine Offerten?", "acceptedAnswer": {"@type": "Answer", "text": "Unsere Software. Sie nutzt KI und läuft bei Infomaniak in der Schweiz. Zu jeder gefundenen Leistung muss sie die Stelle in der Offerte zitieren. Steht das Zitat nicht im Text, gilt der Punkt als unsicher. Die Summen rechnet ein separates Programm nach. Unsichere Berichte kontrolliert Imhof Solutions persönlich, bevor sie verschickt werden."}}, {"@type": "Question", "name": "Wie und wann erhalte ich den Bericht?", "acceptedAnswer": {"@type": "Answer", "text": "Als PDF an Ihre E-Mail-Adresse. Ist unsere Software bei allen Punkten sicher, kommt er direkt nach der Prüfung. Ist sie unsicher, kontrolliert ihn zuerst Imhof Solutions. Dann erhalten Sie sofort eine Bestätigung per E-Mail. Die Kontrolle dauert länger, eine Frist können wir nicht zusichern. Schauen Sie auch im Spam-Ordner nach."}}, {"@type": "Question", "name": "Was, wenn die Software einen Fehler macht?", "acceptedAnswer": {"@type": "Answer", "text": "Rechnen Sie damit. Zu dem, was die Software gefunden hat, steht das Zitat, und Sie können es in der Offerte nachschlagen. Klären Sie offene Punkte mit dem Betrieb, bevor Sie unterschreiben. Die Haftung ist in den Nutzungsbedingungen geregelt."}}, {"@type": "Question", "name": "Was passiert mit meinen Dateien?", "acceptedAnswer": {"@type": "Answer", "text": "Ihr Browser liest den Text aus der Datei. Unser Server entfernt erkennbare E-Mail-Adressen und Telefonnummern und gibt den Text an unsere Software weiter. Bei Scans wird das Bild der Seite gesendet. Ihre Beschreibung und Ihre Bilder vom Raum gehen ebenfalls an die Software. Standortdaten in den Bildern entfernt Ihr Browser vorher. Ist die Software unsicher, liegen Ihre Offerten für die Kontrolle auf dem Server in der Schweiz, bis der Bericht verschickt ist, höchstens 14 Tage. Zur Verbesserung der Software speichert Allesdrin höchstens 24 Monate nur das Prüfergebnis. Text, Preise und Bilder Ihrer Offerten gehören nicht dazu. Die Software nutzt KI und läuft in Schweizer Rechenzentren von Infomaniak. Infomaniak speichert den Inhalt nur, solange die Prüfung läuft, und trainiert damit keine Modelle."}}, {"@type": "Question", "name": "Was heisst «gleiche Ausführung»?", "acceptedAnswer": {"@type": "Answer", "text": "Alle Offerten betreffen dasselbe Objekt und dieselbe Arbeit, zum Beispiel ein Steildach mit gleicher Dämmung und Ziegeln. Offerten für zwei verschiedene Lösungen sind zwei Vergleiche."}}, {"@type": "Question", "name": "Muss der Betrieb die SIA 118 akzeptieren?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Sie gilt nur, wenn beide Seiten sie vereinbaren. Fehlt sie in der Offerte, schlägt der Nachfragetext vor, sie in den Werkvertrag aufzunehmen."}}, {"@type": "Question", "name": "Ersetzt das eine Fachperson?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Wir ordnen die Offerten und zeigen, was offen ist. Ob eine Lösung technisch stimmt oder ein Vertrag rechtlich hält, muss eine Fachperson beurteilen."}}]}</script>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .25s,color .25s,transform .4s var(--out)}
+.nav.y{background:var(--gelb);color:var(--ink)}
+.nav.solid{background:var(--stein);color:var(--ink);box-shadow:0 1px 0 var(--linie)}
+.nav.off{transform:translateY(-101%)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.nav .mark{padding:12px 0;font-size:22px;text-decoration:none;margin-right:auto}
+.nav nav{display:flex;gap:26px}.nav nav a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}
+.nav nav a:hover{text-decoration:underline}
+.nav .btn{min-height:44px;padding:0 20px}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:17px;text-decoration:none;background:none;border:0;padding:0;color:inherit;font-family:inherit;cursor:pointer;letter-spacing:-.005em}
+.go::after{content:"";width:9px;height:9px;border:solid;border-width:2.5px 2.5px 0 0;transform:rotate(45deg);transition:translate .3s var(--out)}
+.go:hover::after{translate:6px 0}
+@media(max-width:900px){.nav nav{display:none}}
+</style>
+<header class="nav" id="nav"><div class="wrap">
+  <button class="auf" id="auf" type="button" aria-haspopup="dialog" aria-label="Menü öffnen"><i></i><span>Menü</span></button>
+  <a class="mark" href="#top" aria-label="allesdrin, der Bauoffertencheck, zum Seitenanfang"><svg class="logo" viewBox="0 -174.8 751.2 296" aria-hidden="true" focusable="false" preserveAspectRatio="xMinYMid meet"><use href="#zeile" transform="translate(0 -18) scale(1.4)"/><path d="M31.6 2.8Q23.6 2.8 16.4 0Q9.2 -2.8 4.6 -9.1Q0 -15.4 0 -26Q0 -35.8 3.8 -41.9Q7.6 -48 14 -51.7Q20.4 -55.4 28 -57.3Q35.6 -59.2 43 -60.6Q53.4 -62.6 58.6 -63.8Q63.8 -65 65.7 -66.6Q67.6 -68.2 67.6 -71Q67.6 -76.8 63.3 -79.8Q59 -82.8 52 -82.8Q47.6 -82.8 43.2 -81.2Q38.8 -79.6 36 -75.5Q33.2 -71.4 33.4 -63.8L4.6 -65.8Q4.2 -78.4 8.4 -86.7Q12.6 -95 19.9 -99.7Q27.2 -104.4 35.9 -106.4Q44.6 -108.4 53.2 -108.4Q69 -108.4 79.2 -102.5Q89.4 -96.6 94.3 -85.5Q99.2 -74.4 99.2 -58.6V-39.8Q99.2 -33.2 99.2 -26.5Q99.2 -19.8 99.2 -13.2Q99.2 -6.6 99.2 0H71.2Q71.2 -7.2 71.2 -14.6Q71.2 -22 71.2 -30.2H70Q69.2 -21.2 64.1 -13.7Q59 -6.2 50.7 -1.7Q42.4 2.8 31.6 2.8ZM45 -20.8Q48.4 -20.8 52.3 -22.1Q56.2 -23.4 59.7 -26.4Q63.2 -29.4 65.4 -34.7Q67.6 -40 67.6 -47.8V-52.6L73 -53.2Q71.4 -50.6 67.7 -49Q64 -47.4 59.4 -46.5Q54.8 -45.6 50.1 -44.7Q45.4 -43.8 41.4 -42.3Q37.4 -40.8 34.9 -38.3Q32.4 -35.8 32.4 -31.4Q32.4 -26.2 36.1 -23.5Q39.8 -20.8 45 -20.8ZM104.4 0V-140H136.8V0ZM143.2 0V-140H175.6V0ZM232.2 2.8Q217.2 2.8 207.1 -1.5Q197 -5.8 190.8 -13.3Q184.6 -20.8 181.9 -30.4Q179.2 -40 179.2 -50.6Q179.2 -62 182.1 -72.4Q185 -82.8 191.1 -90.9Q197.2 -99 206.9 -103.7Q216.6 -108.4 230.2 -108.4Q243.8 -108.4 253.5 -103.7Q263.2 -99 269 -90.6Q274.8 -82.2 276.5 -71.2Q278.2 -60.2 276 -47.4L199.4 -46.2V-63.8L251.2 -64.8L247 -54.6Q248.2 -63.8 246.7 -70.1Q245.2 -76.4 241.2 -79.7Q237.2 -83 230.2 -83Q222.8 -83 218.4 -79.2Q214 -75.4 212.2 -68.5Q210.4 -61.6 210.4 -52.2Q210.4 -36 215.8 -28.6Q221.2 -21.2 232.4 -21.2Q237.2 -21.2 240.4 -22.4Q243.6 -23.6 245.6 -25.9Q247.6 -28.2 248.4 -31.5Q249.2 -34.8 249 -39L278.6 -37.4Q279.2 -30.8 277.3 -23.8Q275.4 -16.8 270.2 -10.8Q265 -4.8 255.7 -1Q246.4 2.8 232.2 2.8ZM327.6 2.8Q317 2.8 307.9 0.7Q298.8 -1.4 292.1 -6Q285.4 -10.6 281.9 -18.3Q278.4 -26 279 -37L307.2 -39.4Q307.6 -32.8 310.2 -28.5Q312.8 -24.2 317.4 -22.2Q322 -20.2 328.6 -20.2Q334.8 -20.2 339.3 -22.3Q343.8 -24.4 343.8 -29.4Q343.8 -32 342.2 -33.7Q340.6 -35.4 336.3 -36.9Q332 -38.4 323.8 -40.4Q313.6 -43 305.4 -45.6Q297.2 -48.2 291.4 -51.8Q285.6 -55.4 282.6 -60.7Q279.6 -66 279.6 -73.8Q279.6 -84.8 285.5 -92.5Q291.4 -100.2 301.8 -104.3Q312.2 -108.4 325.8 -108.4Q338 -108.4 348.6 -104.6Q359.2 -100.8 365.3 -92.2Q371.4 -83.6 369.8 -69.4L342.2 -66.8Q342.8 -72.6 340.6 -76.7Q338.4 -80.8 334.2 -82.9Q330 -85 324 -85Q317.2 -85 313.5 -82.5Q309.8 -80 309.8 -76.2Q309.8 -73.2 312.1 -71.1Q314.4 -69 319.3 -67.5Q324.2 -66 332 -64.2Q338.8 -62.8 346.2 -60.6Q353.6 -58.4 360 -54.7Q366.4 -51 370.4 -45Q374.4 -39 374.4 -29.8Q374.4 -20 369 -12.6Q363.6 -5.2 353.2 -1.2Q342.8 2.8 327.6 2.8Z"/><rect class="k1" x="385.4" y="-174.8" width="365.8" height="214.8"/><path class="k2" pathLength="100" d="M390.4 35.0V-169.8H746.2V35.0Z"/><path class="k3" d="M448.6 2.8Q437.2 2.8 428.1 -3.4Q419 -9.6 413.7 -22.2Q408.4 -34.8 408.4 -54Q408.4 -72.2 413.2 -84.3Q418 -96.4 426.8 -102.4Q435.6 -108.4 447.4 -108.4Q456.6 -108.4 463.7 -104.6Q470.8 -100.8 475.4 -92.6Q480 -84.4 481.8 -71.2H483.6Q482.6 -78 481.6 -84.6Q480.6 -91.2 480.1 -97.4Q479.6 -103.6 479.6 -109V-140H512V-37.2V0H483.8V-32.6H482.4Q480.2 -21 475.7 -13.1Q471.2 -5.2 464.5 -1.2Q457.8 2.8 448.6 2.8ZM460 -23Q463.8 -23 467.4 -24.7Q471 -26.4 473.8 -30Q476.6 -33.6 478.3 -39Q480 -44.4 480 -51.8V-53.2Q480 -59.2 478.8 -63.9Q477.6 -68.6 475.6 -71.9Q473.6 -75.2 471 -77.3Q468.4 -79.4 465.5 -80.4Q462.6 -81.4 459.8 -81.4Q453.6 -81.4 449.4 -77.2Q445.2 -73 443.2 -66.3Q441.2 -59.6 441.2 -51.8Q441.2 -44 443.4 -37.4Q445.6 -30.8 449.8 -26.9Q454 -23 460 -23ZM518.4 0V-57.4V-105.6H546.4V-63.6H548Q549.2 -80.4 552.7 -90.1Q556.2 -99.8 561.5 -103.9Q566.8 -108 573.4 -108Q577 -108 580.9 -107Q584.8 -106 588.6 -103.8L587 -67.8Q582.6 -70.4 578.4 -71.7Q574.2 -73 570.4 -73Q564 -73 559.6 -69.4Q555.2 -65.8 552.9 -58.8Q550.6 -51.8 550.6 -41.8V0ZM590.4 0V-105.6H622.8V0ZM606.4 -113.2Q597.2 -113.2 592.3 -117.1Q587.4 -121 587.4 -128.4Q587.4 -136 592.3 -139.9Q597.2 -143.8 606.4 -143.8Q615.8 -143.8 620.7 -139.8Q625.6 -135.8 625.6 -128.4Q625.6 -121.2 620.7 -117.2Q615.8 -113.2 606.4 -113.2ZM629.2 0V-59.8V-105.6H656.6V-62.6H658.2Q659.4 -78.2 663.4 -88.3Q667.4 -98.4 674.8 -103.4Q682.2 -108.4 693.6 -108.4Q710.8 -108.4 719.5 -97Q728.2 -85.6 728.2 -63V0H695.8V-58.8Q695.8 -69.6 692.5 -75Q689.2 -80.4 682 -80.4Q676 -80.4 671.4 -76.2Q666.8 -72 664.2 -62.6Q661.6 -53.2 661.6 -37.4V0Z"/></svg></a>
+  
+  <a class="btn" href="#pruefen" aria-label="Offerten prüfen"><span class="lang">Offerten prüfen</span><span class="kurz">Prüfen</span></a>
+</div></header>
+<dialog class="menu" id="menu" aria-label="Menü" data-lenis-prevent>
+  <div class="oben"><button class="x" id="zu" type="button">Menü schliessen</button><span>Beta, gratis</span></div>
+  <div class="inh"><div class="kach" id="kach"></div>
+  <nav aria-label="Hauptnavigation"><ul class="kap"><li><a href="#pruefen">Offerten prüfen</a></li><li><a href="#preise">Preise</a></li><li><a href="#gewerke">Alle Gewerke</a></li><li><a href="#muster">Musterbericht</a></li><li><a href="#norm">SIA 118</a></li><li><a href="#check">Checkliste</a></li><li><a href="/ratgeber">Ratgeber</a></li><li><a href="#wer">Wer dahintersteht</a></li><li><a href="#fragen">Häufige Fragen</a></li></ul></nav>
+  <p class="recht"><a href="impressum">Impressum</a><a href="datenschutz">Datenschutz</a><a href="nutzung">Nutzungsbedingungen</a><a href="agb">AGB</a></p></div>
+</dialog>
+
+<main id="top">
+<style>
+.macro{position:relative;background:#14171c}
+.macro .in{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff}
+.macro .in>picture img,.macro canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.macro canvas{opacity:0;transition:opacity .5s}.macro canvas.an{opacity:1}
+.macro .shade{position:absolute;inset:0;background:#0e1014;opacity:0;pointer-events:none}
+.macro .in::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0e1014b8,#0e10148c 45%,#0e1014b8 64%,#0e1014e6)}
+.macro .tx{position:relative;z-index:2;height:100svh;margin-top:-100svh;padding:0 16px clamp(76px,11vh,104px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;color:#fff}
+.macro h1{font-size:clamp(42px,min(6.6vw,11svh),100px);line-height:.95;margin-top:clamp(18px,3.5svh,36px)}
+.macro .tx p{margin:18px auto 14px;font-size:clamp(17px,1.5vw,21px);max-width:34em;font-weight:500}
+.macro .halt{position:absolute;z-index:3;right:12px;bottom:12px;width:48px;height:48px;border:0;border-radius:50%;background:#0e101480;color:#fff;cursor:pointer;display:grid;place-items:center}
+.macro .halt svg{width:18px;height:18px}.macro .halt .play,.macro .halt[aria-pressed=true] .pau{display:none}.macro .halt[aria-pressed=true] .play{display:block}
+.fang{position:relative;z-index:2;background:var(--gelb);color:var(--ink);height:200svh}
+.fang .halte{position:sticky;top:0;min-height:100svh;display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto;align-content:center;align-items:start;gap:clamp(20px,3.4vh,40px) clamp(32px,6vw,110px);padding:96px clamp(16px,6vw,110px) 40px}
+.fang h2{font-size:clamp(44px,min(7.2vw,13vh),124px);line-height:.92;font-weight:800;letter-spacing:-.045em;align-self:end}
+.fang .zettel{grid-row:span 2;align-self:center;background:var(--blatt);border-radius:6px;padding:clamp(18px,2.4vw,36px);rotate:1.4deg;box-shadow:0 34px 60px -30px #5a4700b0}
+.fang .kopf{display:flex;justify-content:space-between;gap:12px;font-size:17px;font-weight:700}
+.fang .kopf span:last-child{font-weight:500;color:var(--grau);text-align:right}.fang .zu .kopf span:last-child{color:#ad1a08;font-weight:700}
+.fang .fzahl{font-size:clamp(54px,min(6.6vw,13vh),108px);font-weight:800;font-stretch:100%;letter-spacing:-.05em;line-height:1;margin:6px 0 clamp(10px,1.6vh,20px);font-variant-numeric:tabular-nums}
+.fang .zu .fzahl{color:#ad1a08}
+.fang .fzahl small{font-size:.3em;font-weight:700;letter-spacing:0;margin-right:.4em}
+.fang .post{display:flex;justify-content:space-between;gap:12px;padding:clamp(8px,1.25vh,14px) 0;border-top:1px solid var(--linie);font-size:clamp(17px,1.4vw,21px);line-height:1.3}
+.fang .post b{color:#ad1a08;font-variant-numeric:tabular-nums}.fang .post span{color:var(--ink)}
+.fang .post b{opacity:0;transform:translateX(14px);transition:opacity .25s,transform .4s var(--out)}.fang .post.da b{opacity:1;transform:none}
+.fang .gegen{display:flex;justify-content:space-between;gap:12px;margin-top:2px;padding-top:clamp(10px,1.5vh,16px);border-top:3px solid var(--ink);font-size:clamp(17px,1.4vw,21px);font-weight:700}
+.fang mark{background:var(--gelb);color:inherit;padding:0 .22em}
+.fang .tun{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.fang .btn{min-height:60px;padding:0 32px;font-size:19px}.fang .tun p{margin:0;font-size:16px;font-weight:500}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:860px){.fang .halte{grid-template-columns:1fr;grid-template-rows:none;align-content:space-evenly;gap:16px;padding:80px 16px 18px}.fang h2{font-size:clamp(36px,min(12.6vw,7.2svh),92px);max-width:9.5em}.fang .zettel{grid-row:auto;rotate:.8deg;padding:16px 18px;align-self:auto}.fang .fzahl{font-size:clamp(50px,min(17.5vw,10.5svh),104px)}.fang .tun{align-items:stretch;text-align:center;gap:8px}.fang .btn{min-height:56px}}
+@media(max-height:619px){.fang{height:auto}.fang .halte{position:static}}
+@media(prefers-reduced-motion:reduce){.fang{height:auto}.fang .halte{position:static}.fang .post b{transition:none}}
+.nav:not(.solid):not(.y) .btn{background:#fff;color:#1a1a17}
+</style>
+<section class="macro" id="macro"><div class="in">
+  <picture><source media="(max-aspect-ratio:9/10)" srcset="film/plan-p-schatten.jpg?v=2"><img src="film/plan-l-schatten.jpg?v=2" alt="Nahaufnahme eines Dachplans mit Bleistift, daneben eine Offerte"></picture>
+  <canvas id="film" aria-hidden="true"></canvas><div class="shade" id="shade"></div>
+  <button class="halt" id="halt" type="button" aria-pressed="false" aria-label="Film anhalten" hidden><svg class="pau" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2V16M13 2V16" stroke="currentColor" stroke-width="4"/></svg><svg class="play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 1L16 9L4 17Z" fill="currentColor"/></svg></button></div>
+  <div class="tx" id="mtx"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><path id="marke1" d="M31.6 2.8Q23.6 2.8 16.4 0Q9.2 -2.8 4.6 -9.1Q0 -15.4 0 -26Q0 -35.8 3.8 -41.9Q7.6 -48 14 -51.7Q20.4 -55.4 28 -57.3Q35.6 -59.2 43 -60.6Q53.4 -62.6 58.6 -63.8Q63.8 -65 65.7 -66.6Q67.6 -68.2 67.6 -71Q67.6 -76.8 63.3 -79.8Q59 -82.8 52 -82.8Q47.6 -82.8 43.2 -81.2Q38.8 -79.6 36 -75.5Q33.2 -71.4 33.4 -63.8L4.6 -65.8Q4.2 -78.4 8.4 -86.7Q12.6 -95 19.9 -99.7Q27.2 -104.4 35.9 -106.4Q44.6 -108.4 53.2 -108.4Q69 -108.4 79.2 -102.5Q89.4 -96.6 94.3 -85.5Q99.2 -74.4 99.2 -58.6V-39.8Q99.2 -33.2 99.2 -26.5Q99.2 -19.8 99.2 -13.2Q99.2 -6.6 99.2 0H71.2Q71.2 -7.2 71.2 -14.6Q71.2 -22 71.2 -30.2H70Q69.2 -21.2 64.1 -13.7Q59 -6.2 50.7 -1.7Q42.4 2.8 31.6 2.8ZM45 -20.8Q48.4 -20.8 52.3 -22.1Q56.2 -23.4 59.7 -26.4Q63.2 -29.4 65.4 -34.7Q67.6 -40 67.6 -47.8V-52.6L73 -53.2Q71.4 -50.6 67.7 -49Q64 -47.4 59.4 -46.5Q54.8 -45.6 50.1 -44.7Q45.4 -43.8 41.4 -42.3Q37.4 -40.8 34.9 -38.3Q32.4 -35.8 32.4 -31.4Q32.4 -26.2 36.1 -23.5Q39.8 -20.8 45 -20.8ZM104.4 0V-140H136.8V0ZM143.2 0V-140H175.6V0ZM232.2 2.8Q217.2 2.8 207.1 -1.5Q197 -5.8 190.8 -13.3Q184.6 -20.8 181.9 -30.4Q179.2 -40 179.2 -50.6Q179.2 -62 182.1 -72.4Q185 -82.8 191.1 -90.9Q197.2 -99 206.9 -103.7Q216.6 -108.4 230.2 -108.4Q243.8 -108.4 253.5 -103.7Q263.2 -99 269 -90.6Q274.8 -82.2 276.5 -71.2Q278.2 -60.2 276 -47.4L199.4 -46.2V-63.8L251.2 -64.8L247 -54.6Q248.2 -63.8 246.7 -70.1Q245.2 -76.4 241.2 -79.7Q237.2 -83 230.2 -83Q222.8 -83 218.4 -79.2Q214 -75.4 212.2 -68.5Q210.4 -61.6 210.4 -52.2Q210.4 -36 215.8 -28.6Q221.2 -21.2 232.4 -21.2Q237.2 -21.2 240.4 -22.4Q243.6 -23.6 245.6 -25.9Q247.6 -28.2 248.4 -31.5Q249.2 -34.8 249 -39L278.6 -37.4Q279.2 -30.8 277.3 -23.8Q275.4 -16.8 270.2 -10.8Q265 -4.8 255.7 -1Q246.4 2.8 232.2 2.8ZM327.6 2.8Q317 2.8 307.9 0.7Q298.8 -1.4 292.1 -6Q285.4 -10.6 281.9 -18.3Q278.4 -26 279 -37L307.2 -39.4Q307.6 -32.8 310.2 -28.5Q312.8 -24.2 317.4 -22.2Q322 -20.2 328.6 -20.2Q334.8 -20.2 339.3 -22.3Q343.8 -24.4 343.8 -29.4Q343.8 -32 342.2 -33.7Q340.6 -35.4 336.3 -36.9Q332 -38.4 323.8 -40.4Q313.6 -43 305.4 -45.6Q297.2 -48.2 291.4 -51.8Q285.6 -55.4 282.6 -60.7Q279.6 -66 279.6 -73.8Q279.6 -84.8 285.5 -92.5Q291.4 -100.2 301.8 -104.3Q312.2 -108.4 325.8 -108.4Q338 -108.4 348.6 -104.6Q359.2 -100.8 365.3 -92.2Q371.4 -83.6 369.8 -69.4L342.2 -66.8Q342.8 -72.6 340.6 -76.7Q338.4 -80.8 334.2 -82.9Q330 -85 324 -85Q317.2 -85 313.5 -82.5Q309.8 -80 309.8 -76.2Q309.8 -73.2 312.1 -71.1Q314.4 -69 319.3 -67.5Q324.2 -66 332 -64.2Q338.8 -62.8 346.2 -60.6Q353.6 -58.4 360 -54.7Q366.4 -51 370.4 -45Q374.4 -39 374.4 -29.8Q374.4 -20 369 -12.6Q363.6 -5.2 353.2 -1.2Q342.8 2.8 327.6 2.8Z"/><path id="marke2" d="M448.6 2.8Q437.2 2.8 428.1 -3.4Q419 -9.6 413.7 -22.2Q408.4 -34.8 408.4 -54Q408.4 -72.2 413.2 -84.3Q418 -96.4 426.8 -102.4Q435.6 -108.4 447.4 -108.4Q456.6 -108.4 463.7 -104.6Q470.8 -100.8 475.4 -92.6Q480 -84.4 481.8 -71.2H483.6Q482.6 -78 481.6 -84.6Q480.6 -91.2 480.1 -97.4Q479.6 -103.6 479.6 -109V-140H512V-37.2V0H483.8V-32.6H482.4Q480.2 -21 475.7 -13.1Q471.2 -5.2 464.5 -1.2Q457.8 2.8 448.6 2.8ZM460 -23Q463.8 -23 467.4 -24.7Q471 -26.4 473.8 -30Q476.6 -33.6 478.3 -39Q480 -44.4 480 -51.8V-53.2Q480 -59.2 478.8 -63.9Q477.6 -68.6 475.6 -71.9Q473.6 -75.2 471 -77.3Q468.4 -79.4 465.5 -80.4Q462.6 -81.4 459.8 -81.4Q453.6 -81.4 449.4 -77.2Q445.2 -73 443.2 -66.3Q441.2 -59.6 441.2 -51.8Q441.2 -44 443.4 -37.4Q445.6 -30.8 449.8 -26.9Q454 -23 460 -23ZM518.4 0V-57.4V-105.6H546.4V-63.6H548Q549.2 -80.4 552.7 -90.1Q556.2 -99.8 561.5 -103.9Q566.8 -108 573.4 -108Q577 -108 580.9 -107Q584.8 -106 588.6 -103.8L587 -67.8Q582.6 -70.4 578.4 -71.7Q574.2 -73 570.4 -73Q564 -73 559.6 -69.4Q555.2 -65.8 552.9 -58.8Q550.6 -51.8 550.6 -41.8V0ZM590.4 0V-105.6H622.8V0ZM606.4 -113.2Q597.2 -113.2 592.3 -117.1Q587.4 -121 587.4 -128.4Q587.4 -136 592.3 -139.9Q597.2 -143.8 606.4 -143.8Q615.8 -143.8 620.7 -139.8Q625.6 -135.8 625.6 -128.4Q625.6 -121.2 620.7 -117.2Q615.8 -113.2 606.4 -113.2ZM629.2 0V-59.8V-105.6H656.6V-62.6H658.2Q659.4 -78.2 663.4 -88.3Q667.4 -98.4 674.8 -103.4Q682.2 -108.4 693.6 -108.4Q710.8 -108.4 719.5 -97Q728.2 -85.6 728.2 -63V0H695.8V-58.8Q695.8 -69.6 692.5 -75Q689.2 -80.4 682 -80.4Q676 -80.4 671.4 -76.2Q666.8 -72 664.2 -62.6Q661.6 -53.2 661.6 -37.4V0Z"/><path id="zeile" d="M2.4 98.7V62.8H16.8Q22.3 62.8 26.1 64.7Q30 66.7 32.1 70.6Q34.2 74.6 34.2 80.8Q34.2 86.9 32.1 90.9Q30 94.9 26.1 96.8Q22.3 98.7 16.8 98.7ZM9.2 92.9H16.8Q19.3 92.9 21.3 92.2Q23.2 91.4 24.5 90Q25.8 88.6 26.5 86.4Q27.2 84.2 27.2 81.3V80.2Q27.2 77.3 26.5 75.1Q25.8 72.9 24.5 71.5Q23.2 70.1 21.3 69.3Q19.3 68.6 16.8 68.6H9.2ZM51.2 99.4Q46.8 99.4 43.8 97.8Q40.9 96.3 39.4 93.1Q38 89.9 38 84.9Q38 80 39.4 76.8Q40.9 73.6 43.8 72.1Q46.8 70.5 51.2 70.5Q55.2 70.5 57.9 72Q60.6 73.5 61.9 76.6Q63.3 79.7 63.3 84.6V86.5H44.5Q44.6 89.1 45.3 90.8Q46 92.6 47.4 93.5Q48.9 94.3 51.2 94.3Q52.4 94.3 53.5 94Q54.5 93.7 55.3 93Q56.1 92.4 56.6 91.4Q57 90.4 57 89.1H63.3Q63.3 91.7 62.4 93.6Q61.5 95.6 59.8 96.8Q58.2 98.1 56 98.7Q53.8 99.4 51.2 99.4ZM44.6 82H56.6Q56.6 80.3 56.2 79.1Q55.8 77.9 55.1 77.1Q54.4 76.3 53.4 76Q52.4 75.6 51.2 75.6Q49.1 75.6 47.8 76.3Q46.4 77 45.6 78.4Q44.9 79.8 44.6 82ZM68.1 98.7V71.2H73.5L74 75.5H74.3Q74.9 74.2 75.6 73.1Q76.4 72 77.6 71.2Q78.8 70.5 80.5 70.5Q81.4 70.5 82.1 70.7Q82.8 70.9 83.1 71V77H81.2Q79.6 77 78.3 77.5Q77.1 77.9 76.2 78.9Q75.3 79.8 74.9 81.2Q74.5 82.6 74.5 84.5V98.7ZM95.8 98.7V62.8H115.4Q118.3 62.8 120.6 63.9Q122.9 65 124.2 67Q125.5 69 125.5 71.6Q125.5 73.7 124.7 75.4Q123.9 77 122.6 78.2Q121.2 79.3 119.6 79.9V80.1Q121.6 80.5 123.1 81.7Q124.7 82.9 125.6 84.7Q126.5 86.5 126.5 88.8Q126.5 92.2 125 94.4Q123.5 96.6 121 97.7Q118.5 98.7 115.4 98.7ZM102.6 92.9H114.5Q116.7 92.9 118.1 91.7Q119.5 90.6 119.5 88Q119.5 86.6 118.9 85.5Q118.3 84.4 117.1 83.8Q116 83.2 114.1 83.2H102.6ZM102.6 77.5H113.6Q115.2 77.5 116.3 76.9Q117.4 76.3 117.9 75.3Q118.5 74.3 118.5 73.1Q118.5 70.8 117.2 69.7Q116 68.6 114 68.6H102.6ZM138.7 99.4Q137.5 99.4 136 99.1Q134.6 98.8 133.2 98Q131.8 97.2 130.9 95.7Q130 94.1 130 91.6Q130 88.8 131.3 86.9Q132.5 85.1 134.8 84Q137.1 82.9 140.2 82.5Q143.4 82 147.2 82V79.8Q147.2 78.6 146.8 77.6Q146.4 76.7 145.5 76.1Q144.5 75.6 142.6 75.6Q140.6 75.6 139.5 76Q138.4 76.5 138 77.2Q137.6 77.9 137.6 78.6V79.3H131.4Q131.4 79.1 131.4 78.8Q131.4 78.6 131.4 78.2Q131.4 75.8 132.8 74.1Q134.2 72.4 136.7 71.5Q139.2 70.5 142.5 70.5Q146.3 70.5 148.7 71.6Q151.2 72.6 152.4 74.6Q153.6 76.5 153.6 79.3V92.3Q153.6 93.3 154.2 93.7Q154.7 94.1 155.4 94.1H157.1V98.5Q156.6 98.7 155.6 99Q154.6 99.3 153.1 99.3Q151.7 99.3 150.7 98.9Q149.6 98.4 148.9 97.6Q148.1 96.7 147.8 95.6H147.5Q146.6 96.7 145.4 97.5Q144.1 98.4 142.5 98.9Q140.8 99.4 138.7 99.4ZM140.6 94.1Q142.2 94.1 143.4 93.6Q144.7 93.2 145.5 92.3Q146.3 91.5 146.7 90.3Q147.2 89.1 147.2 87.7V86.4Q144.3 86.4 141.9 86.8Q139.4 87.1 138 88.1Q136.5 89.1 136.5 91Q136.5 91.9 137 92.6Q137.4 93.3 138.4 93.7Q139.3 94.1 140.6 94.1ZM168.9 99.4Q164.9 99.4 162.4 97.2Q159.9 95 159.9 89.8V71.2H166.3V88.6Q166.3 90.1 166.6 91.1Q167 92 167.6 92.6Q168.3 93.2 169.2 93.5Q170.2 93.8 171.3 93.8Q173.1 93.8 174.5 92.9Q175.8 92.1 176.7 90.6Q177.5 89.1 177.5 87.2V71.2H183.9V98.7H178.6L178 95.1H177.7Q176.7 96.3 175.5 97.3Q174.2 98.3 172.5 98.8Q170.9 99.4 168.9 99.4ZM202.3 99.4Q197.8 99.4 194.8 97.8Q191.7 96.3 190.2 93.1Q188.7 89.9 188.7 84.9Q188.7 80 190.2 76.8Q191.7 73.6 194.8 72.1Q197.8 70.5 202.3 70.5Q206.9 70.5 209.9 72.1Q212.9 73.6 214.4 76.8Q215.9 80 215.9 84.9Q215.9 89.9 214.4 93.1Q212.9 96.3 209.9 97.8Q206.9 99.4 202.3 99.4ZM202.3 94.1Q204.8 94.1 206.4 93.1Q207.9 92.2 208.6 90.2Q209.3 88.2 209.3 85.3V84.6Q209.3 81.6 208.6 79.7Q207.9 77.7 206.4 76.7Q204.8 75.8 202.3 75.8Q199.8 75.8 198.2 76.7Q196.7 77.7 196 79.7Q195.3 81.6 195.3 84.6V85.3Q195.3 88.2 196 90.2Q196.7 92.2 198.2 93.1Q199.8 94.1 202.3 94.1ZM222.1 98.7V76.4H218.1V71.2H222.1V67.7Q222.1 65.8 222.7 64.2Q223.3 62.5 224.8 61.5Q226.3 60.4 229 60.4Q229.8 60.4 230.6 60.5Q231.4 60.6 232.2 60.8Q232.9 61 233.4 61.2V65.7H230.8Q229.7 65.7 229.1 66.3Q228.5 66.9 228.5 68V71.2H233.4V76.4H228.5V98.7ZM237.5 98.7V76.4H233.5V71.2H237.5V67.7Q237.5 65.8 238.1 64.2Q238.7 62.5 240.2 61.5Q241.8 60.4 244.5 60.4Q245.3 60.4 246.1 60.5Q246.9 60.6 247.6 60.8Q248.4 61 248.9 61.2V65.7H246.3Q245.1 65.7 244.5 66.3Q243.9 66.9 243.9 68V71.2H248.9V76.4H243.9V98.7ZM263.2 99.4Q258.8 99.4 255.9 97.8Q253 96.3 251.5 93.1Q250 89.9 250 84.9Q250 80 251.5 76.8Q253 73.6 255.9 72.1Q258.8 70.5 263.2 70.5Q267.2 70.5 269.9 72Q272.6 73.5 274 76.6Q275.4 79.7 275.4 84.6V86.5H256.6Q256.7 89.1 257.4 90.8Q258.1 92.6 259.5 93.5Q260.9 94.3 263.3 94.3Q264.5 94.3 265.6 94Q266.6 93.7 267.4 93Q268.2 92.4 268.6 91.4Q269.1 90.4 269.1 89.1H275.4Q275.4 91.7 274.4 93.6Q273.5 95.6 271.9 96.8Q270.2 98.1 268 98.7Q265.8 99.4 263.2 99.4ZM256.7 82H268.7Q268.7 80.3 268.3 79.1Q267.9 77.9 267.2 77.1Q266.5 76.3 265.5 76Q264.5 75.6 263.2 75.6Q261.2 75.6 259.8 76.3Q258.4 77 257.7 78.4Q257 79.8 256.7 82ZM280.2 98.7V71.2H285.5L286 75.5H286.4Q286.9 74.2 287.7 73.1Q288.5 72 289.7 71.2Q290.9 70.5 292.6 70.5Q293.4 70.5 294.1 70.7Q294.8 70.9 295.2 71V77H293.3Q291.6 77 290.4 77.5Q289.1 77.9 288.3 78.9Q287.4 79.8 287 81.2Q286.6 82.6 286.6 84.5V98.7ZM305.8 99.4Q303.2 99.4 301.8 98.3Q300.3 97.3 299.7 95.7Q299.1 94.1 299.1 92.4V76.4H295.8V71.2H299.2L300.4 63.5H305.5V71.2H310.2V76.4H305.5V91.8Q305.5 92.9 306.1 93.5Q306.6 94.1 307.8 94.1H310.2V98.5Q309.7 98.7 309 98.9Q308.2 99.1 307.4 99.2Q306.5 99.4 305.8 99.4ZM326.2 99.4Q321.8 99.4 318.8 97.8Q315.9 96.3 314.4 93.1Q313 89.9 313 84.9Q313 80 314.4 76.8Q315.9 73.6 318.8 72.1Q321.8 70.5 326.2 70.5Q330.2 70.5 332.9 72Q335.6 73.5 336.9 76.6Q338.3 79.7 338.3 84.6V86.5H319.5Q319.6 89.1 320.3 90.8Q321 92.6 322.4 93.5Q323.9 94.3 326.2 94.3Q327.4 94.3 328.5 94Q329.5 93.7 330.3 93Q331.1 92.4 331.6 91.4Q332 90.4 332 89.1H338.3Q338.3 91.7 337.4 93.6Q336.4 95.6 334.8 96.8Q333.1 98.1 330.9 98.7Q328.7 99.4 326.2 99.4ZM319.6 82H331.6Q331.6 80.3 331.2 79.1Q330.8 77.9 330.1 77.1Q329.4 76.3 328.4 76Q327.4 75.6 326.2 75.6Q324.1 75.6 322.7 76.3Q321.4 77 320.6 78.4Q319.9 79.8 319.6 82ZM343.1 98.7V71.2H348.4L349 74.8H349.3Q350.3 73.6 351.6 72.6Q352.9 71.6 354.5 71.1Q356.2 70.5 358.1 70.5Q360.8 70.5 362.8 71.5Q364.8 72.4 366 74.5Q367.1 76.6 367.1 80.1V98.7H360.7V81.3Q360.7 79.8 360.3 78.8Q360 77.9 359.3 77.3Q358.7 76.7 357.7 76.4Q356.8 76.1 355.6 76.1Q353.9 76.1 352.5 77Q351.1 77.8 350.3 79.3Q349.5 80.8 349.5 82.7V98.7ZM384.6 99.4Q380.3 99.4 377.4 97.8Q374.5 96.3 373.1 93.1Q371.7 89.9 371.7 84.9Q371.7 80 373.2 76.8Q374.6 73.6 377.5 72.1Q380.3 70.5 384.6 70.5Q387.3 70.5 389.5 71.2Q391.6 71.9 393.2 73.3Q394.7 74.7 395.5 76.7Q396.3 78.8 396.3 81.5H389.8Q389.8 79.5 389.2 78.3Q388.6 77 387.5 76.4Q386.3 75.7 384.4 75.7Q382.3 75.7 380.9 76.7Q379.6 77.7 378.9 79.7Q378.3 81.6 378.3 84.6V85.3Q378.3 88.2 378.9 90.2Q379.6 92.2 381 93.2Q382.4 94.2 384.7 94.2Q386.5 94.2 387.7 93.5Q388.9 92.9 389.5 91.5Q390.1 90.2 390.1 88.4H396.3Q396.3 91 395.5 93Q394.7 95.1 393.2 96.5Q391.7 97.9 389.5 98.6Q387.3 99.4 384.6 99.4ZM401.1 98.7V60.8H407.5V74.3H407.9Q408.8 73.2 410 72.4Q411.2 71.5 412.7 71Q414.3 70.5 416.2 70.5Q418.8 70.5 420.8 71.5Q422.8 72.4 424 74.5Q425.1 76.6 425.1 80.1V98.7H418.7V81.3Q418.7 79.8 418.3 78.8Q418 77.9 417.3 77.3Q416.7 76.7 415.7 76.4Q414.8 76.1 413.6 76.1Q411.9 76.1 410.5 77Q409.1 77.8 408.3 79.3Q407.5 80.8 407.5 82.7V98.7ZM442.9 99.4Q438.5 99.4 435.6 97.8Q432.7 96.3 431.2 93.1Q429.7 89.9 429.7 84.9Q429.7 80 431.2 76.8Q432.7 73.6 435.6 72.1Q438.5 70.5 442.9 70.5Q446.9 70.5 449.6 72Q452.3 73.5 453.7 76.6Q455 79.7 455 84.6V86.5H436.3Q436.4 89.1 437.1 90.8Q437.7 92.6 439.2 93.5Q440.6 94.3 443 94.3Q444.2 94.3 445.2 94Q446.3 93.7 447.1 93Q447.9 92.4 448.3 91.4Q448.7 90.4 448.7 89.1H455Q455 91.7 454.1 93.6Q453.2 95.6 451.5 96.8Q449.9 98.1 447.7 98.7Q445.5 99.4 442.9 99.4ZM436.4 82H448.4Q448.4 80.3 448 79.1Q447.6 77.9 446.9 77.1Q446.2 76.3 445.2 76Q444.2 75.6 442.9 75.6Q440.9 75.6 439.5 76.3Q438.1 77 437.4 78.4Q436.6 79.8 436.4 82ZM471.3 99.4Q467 99.4 464.2 97.8Q461.3 96.3 459.9 93.1Q458.5 89.9 458.5 84.9Q458.5 80 459.9 76.8Q461.4 73.6 464.2 72.1Q467.1 70.5 471.3 70.5Q474.1 70.5 476.3 71.2Q478.4 71.9 479.9 73.3Q481.5 74.7 482.3 76.7Q483.1 78.8 483.1 81.5H476.6Q476.6 79.5 476 78.3Q475.4 77 474.2 76.4Q473.1 75.7 471.2 75.7Q469.1 75.7 467.7 76.7Q466.3 77.7 465.7 79.7Q465 81.6 465 84.6V85.3Q465 88.2 465.7 90.2Q466.3 92.2 467.8 93.2Q469.2 94.2 471.5 94.2Q473.3 94.2 474.4 93.5Q475.6 92.9 476.3 91.5Q476.9 90.2 476.9 88.4H483.1Q483.1 91 482.3 93Q481.5 95.1 480 96.5Q478.5 97.9 476.3 98.6Q474.1 99.4 471.3 99.4ZM487.9 98.7V60.8H494.3V82.9L504.2 71.2H511.7L502.5 81.9L512.2 98.7H504.9L498.4 86.5L494.3 90.4V98.7Z"/></defs></svg><h1>Was fehlt in Ihrer Offerte?</h1>
+  <p>Unsere Software vergleicht bis zu 5 Offerten für die gleiche Ausführung und zeigt, was fehlen könnte und welche Preise noch offen sind.</p>
+  <div class="los"><a class="btn" href="#pruefen">Offerten hochladen</a><a class="go" href="#muster">Musterbericht</a></div></div>
+  <div class="fang" id="fang"><div class="halte">
+    <h2>Die billigste Offerte kann die teuerste werden.</h2>
+    <div class="zettel zu"><p class="sr">Beispiel Fensterersatz: Offerte A kostet 6’110 Franken. Mit Verputz, Entsorgung und Mehrwertsteuer sind es 8’053 Franken. Offerte B, in der alles drin ist, kostet 7’675 Franken.</p>
+      <div aria-hidden="true"><div class="kopf"><span>4 Fenster, Offerte A</span><span id="fsagt">jetzt die teuerste</span></div>
+      <div class="fzahl"><small>CHF</small><span id="fpreis">8’053</span></div>
+      <div class="post da"><span>Verputz innen fehlt</span><b>+ 750</b></div>
+      <div class="post da"><span>Entsorgung nach Aufwand</span><b>+ 590</b></div>
+      <div class="post da"><span>Preis ohne MWST</span><b>+ 603</b></div>
+      <div class="gegen"><span>Offerte B: <mark>alles drin</mark></span><span>7’675</span></div></div></div>
+    <div class="tun"><a class="btn" href="#pruefen">Meine Offerten prüfen</a><p>PDF oder Foto genügt.</p></div>
+  </div></div>
+</section>
+
+<style>
+.gw{background:var(--stein);padding-bottom:20px}
+.tabs{position:sticky;top:0;z-index:15;background:var(--stein)}
+.tabs .wrap{display:flex;align-items:center;gap:20px;min-height:76px}
+.tabs .set{display:flex;gap:clamp(20px,3.4vw,48px);overflow-x:auto;scrollbar-width:none;margin-right:auto}
+.tabs button.t{flex:none;background:none;border:0;padding:12px 0;font:700 17px/1.2 Archivo,Arial,sans-serif;color:var(--ink);cursor:pointer;transition:color .2s}
+.tabs button.t:hover,.tabs button.t[aria-pressed=true]{color:var(--rot)}
+.count{padding:0 0 14px;font-size:15px;color:var(--grau)}
+.cards{display:grid;gap:20px;padding-inline:clamp(10px,1.4vw,20px)}
+.card{position:relative;height:min(82svh,860px);min-height:520px;overflow:hidden;color:#fff;background:#222;transition:opacity .18s}
+.card.gone{display:none}.card.out{opacity:0}
+.card .pics{position:absolute;inset:0;transition:scale 1.4s var(--out)}
+@media(hover:hover) and (pointer:fine){.card:hover .pics{scale:1.035}}
+.card img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;will-change:transform}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#0d0d0bd0);pointer-events:none}
+.card .tx{position:absolute;z-index:2;left:clamp(20px,6.6vw,96px);bottom:clamp(24px,5vh,52px);right:20px}
+.card h3{font-size:clamp(34px,4.4vw,60px);font-weight:750;font-stretch:112%;letter-spacing:-.035em;line-height:1}
+.card .tx p{font-size:clamp(18px,1.7vw,24px);margin:8px 0 6px}
+.sheet{position:absolute;z-index:3;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--blatt);color:var(--ink);padding:clamp(24px,3.4vw,48px);transform:translateX(101%);visibility:hidden;transition:transform .26s cubic-bezier(.32,.72,0,1),visibility 0s .26s;overflow-y:auto;display:flex;flex-direction:column}
+.card.open .sheet{transform:none;visibility:visible;transition:transform .42s cubic-bezier(.32,.72,0,1)}
+.sheet h4{margin:0 0 14px;font-size:25px;letter-spacing:-.025em;line-height:1.15;padding-right:52px}
+.sheet ul{list-style:none;margin:0 0 auto;padding:0}
+.sheet li{padding:15px 0;border-bottom:1px solid var(--linie);font-size:18px;line-height:1.3}
+.sheet .go{margin-top:20px;align-self:start}
+.x{position:absolute;right:14px;top:14px;width:48px;height:48px;border:0;border-radius:50%;background:var(--stein);cursor:pointer;font-size:0}
+.x::before,.x::after{content:"";position:absolute;left:14px;top:23px;width:20px;height:2.5px;background:var(--ink);transform:rotate(45deg)}.x::after{transform:rotate(-45deg)}
+@media(max-width:760px){.tabs .btn{display:none}.card{height:74svh}.sheet{top:auto;width:100%;height:88%;transform:translateY(101%)}.sheet li{padding:12px 0;font-size:17px}}
+</style>
+<section class="buy" id="pruefen"><div class="bild" aria-hidden="true"><div><picture><source media="(max-aspect-ratio:9/10)" srcset="film/offerte-p-hell.jpg?v=2"><img src="film/offerte-l-hell.jpg?v=2" alt="" loading="lazy" decoding="async"></picture><div class="licht"><i></i></div></div></div><div class="wrap cols">
+  <div class="ktext">
+    <h2 data-reveal>Offerten prüfen lassen</h2>
+    <p class="was">Sie sehen, was in welcher Offerte fehlen könnte, wo die Rechnung nicht aufgeht und wo eine Offerte von Ihrem Vorhaben abweicht. Für jeden Betrieb erhalten Sie die passenden Rückfragen.</p>
+  </div>
+  <form id="order" novalidate>
+    <p class="lab2">Offerten als PDF oder Foto</p>
+    <input class="sr" type="file" id="files" multiple accept="application/pdf,image/*" tabindex="-1" aria-hidden="true">
+    <div class="slots" id="slots"></div>
+    <p class="fine" style="margin:10px 0 18px">Erst eine Offerte? <a href="#check">Zur Checkliste für eine einzelne Offerte</a></p>
+    <div class="fields">
+      <label for="gewerk">Gewerk<select id="gewerk"></select></label>
+      <label for="plz">PLZ des Objekts<input id="plz" inputmode="numeric" maxlength="4" autocomplete="postal-code" placeholder="4242"></label>
+      <label for="bj">Baujahr des Hauses<input id="bj" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1972"></label>
+    </div>
+    <div class="projekt" id="projekt" hidden><details class="frei"><summary><span>Angaben zum Projekt</span><em>Freiwillig</em></summary><p class="hin">Freiwillig. Der Bericht meldet dann nichts als fehlend, was Ihr Projekt gar nicht braucht.</p><div class="fields" id="pfragen"></div></details></div>
+    <div class="wunsch">
+      <details class="frei"><summary><span id="wlab">Was möchten Sie umsetzen?</span><em>Freiwillig</em></summary><p class="hin" id="whin">Freiwillig. Wir prüfen dann auch, ob die Offerten zu Ihrem Vorhaben passen. Schreiben Sie wenn möglich Masse, Material, Menge und Termin dazu.</p>
+      <textarea id="wunsch" maxlength="1500" aria-labelledby="wlab" aria-describedby="whin wzahl" placeholder="Zum Beispiel: Wir ersetzen die Badewanne durch eine bodenebene Dusche, 90 × 120 cm. Das WC bleibt am gleichen Ort. Neue Platten an allen Wänden bis zur Decke."></textarea>
+      <p class="zahl num" id="wzahl">0 von 1500 Zeichen</p>
+      </details><details class="frei"><summary><span id="flab">Bilder vom Raum oder Bauteil</span><em>Freiwillig</em></summary><p class="hin">Freiwillig, höchstens 4. Am besten eine Übersicht und die Anschlüsse aus der Nähe: Wasser, Abwasser, Strom, Heizung.</p>
+      <input class="sr" type="file" id="fotos" multiple accept="image/*" tabindex="-1" aria-hidden="true">
+      <div class="fotos" id="fotoliste" role="group" aria-labelledby="flab"></div></details>
+    </div>
+    <label class="lab2 post2" for="kmail">Ihre E-Mail-Adresse<small>An diese Adresse schicken wir den Bericht als PDF.</small><input id="kmail" type="email" autocomplete="email" inputmode="email" maxlength="190" placeholder="name@beispiel.ch"></label>
+    <div class="zust">
+      <label class="ck" for="same"><input type="checkbox" id="same"><span>Alle Offerten betreffen das gleiche Objekt und die gleiche Ausführung.</span></label>
+      <label class="ck" for="ok"><input type="checkbox" id="ok"><span>Die Allesdrin-Software aus der Schweiz und bei Bedarf Imhof Solutions dürfen meine Unterlagen auswerten.</span></label>
+      <label class="ck" for="opt"><input type="checkbox" id="opt"><span>Das anonymisierte Prüfergebnis meiner Offerten darf helfen, die Software stetig zu verbessern.</span></label>
+      <label class="ck" for="agb"><input type="checkbox" id="agb"><span>Ich akzeptiere die <a href="agb" target="_blank">AGB</a> und die <a href="nutzung" target="_blank">Nutzungsbedingungen</a> samt Haftungsausschluss.</span></label>
+      <details class="mehr"><summary>Was mit meinen Daten passiert</summary>
+        <p><b>Prüfung.</b> Unsere Software nutzt KI und läuft bei Infomaniak in der Schweiz. Ist sie unsicher, liest Imhof Solutions Ihre Unterlagen und kontrolliert den Bericht. Dafür bleiben sie bis zum Versand gespeichert, höchstens 14 Tage.</p>
+        <p><b>Verbesserung der Software.</b> Diese Zustimmung ist die Bedingung für die Gratis-Prüfung. Gespeichert wird höchstens 24 Monate nur das Prüfergebnis, also welcher Prüfpunkt enthalten, unklar oder nicht gefunden war. Text, Preise und Bilder Ihrer Offerten gehören nicht dazu.</p>
+        <p><a href="datenschutz" target="_blank">Ganze Datenschutzerklärung</a></p>
+      </details>
+    </div>
+    <p class="sumline"><span id="oline"></span><span style="white-space:nowrap">in der Beta gratis</span></p>
+    <p class="fine" id="beta" hidden></p>
+    <button class="btn" id="run">Prüfen und Bericht erhalten</button>
+    <button class="go" id="demo" type="button">Zuerst den Musterbericht ansehen</button>
+    <p class="fine">Das Ergebnis kann Fehler enthalten. Prüfen Sie wichtige Punkte selbst nach.</p>
+    <p class="msg" id="omsg" role="status"></p>
+  </form>
+  <div class="preise" id="preise">
+    <h3 style="font-size:clamp(28px,3vw,42px);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px">In der Beta gratis</h3>
+    <p class="betahin">Sie erhalten den vollständigen Bericht für bis zu 5 Offerten als PDF per E-Mail. Nichts wird automatisch kostenpflichtig.</p>
+    <details style="margin-top:22px;border:0"><summary>Preise ab Verkaufsstart</summary>
+    <p style="padding:0">Durchsicht und Abo können Sie noch nicht bestellen.</p>
+    <ul class="tarife">
+      <li><h3>Erstprüfung</h3><b class="num">gratis</b><p style="padding:0">Sie sehen, wie viele Lücken jede Offerte hat und ob richtig gerechnet wurde.</p></li>
+      <li><h3>Automatische Prüfung</h3><b class="num">CHF 29.–</b><p style="padding:0">Der vollständige Bericht für bis zu 5 Offerten, als PDF per E-Mail. Er zeigt die gefundenen Lücken mit Zitat und Grundlage, den Kostenvergleich und die Rückfragen. Unsichere Stellen kontrollieren wir vor dem Versand.</p></li>
+      <li><h3>Persönliche Durchsicht</h3><b class="num">CHF 79.–</b><p style="padding:0">Wie die automatische Prüfung. Zusätzlich vergleicht ein ehemaliger Gesamtbauleiter jeden Punkt des Berichts mit Ihren Offerten. Der Preis gilt für 2 bis 3 Offerten, bei 4 bis 5 Offerten sind es CHF 129.–.</p></li>
+      <li id="verwaltungen"><h3>Abo für Verwaltungen</h3><b class="num">CHF 99.– <small>pro Monat</small></b><p style="padding:0">Unbegrenzte automatische Prüfungen für das Stockwerkeigentum, das Sie verwalten. <strong>Nur automatisch, ohne persönliche Durchsicht.</strong> Unsichere Stellen sind im Bericht markiert, wir kontrollieren sie nicht. <a href="mailto:info@allesdrin.ch?subject=Abo%20f%C3%BCr%20Verwaltungen">Für das Abo vormerken</a></p></li>
+    </ul></details>
+  </div>
+</div>
+<div class="wrap"><section id="bericht" class="rep" tabindex="-1" hidden aria-label="Prüfbericht"></section></div>
+</section>
+
+<style>
+.stage{position:relative;margin-top:clamp(60px,8vw,110px);height:580svh;background:var(--gelb)}
+.pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:var(--gelb)}
+.hero{position:absolute;z-index:2;left:max(clamp(16px,4vw,40px),calc((100vw - 1240px)/2 + 40px));top:50%;width:min(39vw,560px);transform:translateY(-50%)}
+.hero h2{font-size:clamp(38px,5vw,74px);line-height:.96}
+.hero p{margin:24px 0 28px;font-size:19px;max-width:32em}
+.cap{position:absolute;z-index:3;top:84px;opacity:0;pointer-events:none}
+.cap h2{font-size:clamp(28px,4vw,52px)}
+.cap p{margin-top:10px;font-size:17px;max-width:62ch}
+.paper{position:absolute;left:0;top:0;background:var(--blatt);will-change:transform;transform-origin:50% 40%;box-shadow:0 1px 0 #0002,0 18px 34px -14px #5a470055}
+.head{position:absolute;inset:0 0 auto;height:92px;padding:12px 14px;border-bottom:2px solid var(--ink);transition:background .3s,color .3s}
+.head b{display:block;font-size:15px;line-height:1.2;font-weight:600}
+.head .sum{font-size:clamp(18px,2.3vw,30px);font-weight:750;letter-spacing:-.03em;line-height:1.15;white-space:nowrap}
+.head small{display:block;font-size:13px;line-height:1.25;white-space:nowrap}
+.paper.best .head{background:var(--ink);color:#fff}
+.row{position:absolute;left:0;right:0;top:0;background:var(--blatt);border-bottom:1px solid var(--linie);display:flex;align-items:center;justify-content:flex-end;padding:0 14px;font-size:17px;will-change:transform}
+.row .own{position:absolute;left:14px;font-size:15px;color:var(--grau);white-space:nowrap}
+.row .amt{font-weight:600;white-space:nowrap}
+.paper.offen{background:none}.paper .head{background:var(--blatt)}.paper.best .head{background:var(--ink)}.row.leer{background:none;border-bottom-color:#0000}
+.stueck{position:absolute;inset:0 0 -1px;display:flex;align-items:center;justify-content:flex-end;padding:0 14px;background:var(--blatt);border-bottom:1px solid var(--linie);will-change:transform}
+.loch{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding:0 14px;background:#0b0c0fb8;box-shadow:inset 0 5px 12px -3px #000,inset 0 0 0 1px #0006;color:#fff;font-weight:600;white-space:nowrap}
+.schlitz{position:absolute;inset:0;overflow:hidden}
+.row .fill{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px;background:var(--gelb);color:var(--ink);font-weight:700;box-shadow:-10px 0 18px -8px #0008}
+.row .plus{font-size:13px;font-weight:500}
+.lab{position:absolute;left:0;top:0;display:flex;align-items:center;font-weight:650;font-size:18px;line-height:1.15;opacity:0;border-bottom:1px solid #1a1a1740}
+.note{position:absolute;z-index:3;left:0;right:0;bottom:8px;text-align:center;font-size:13px}
+@media(max-width:759px){
+  .hero{top:84px;transform:none;width:auto;right:16px}.hero h2{font-size:clamp(38px,11.4vw,54px)}
+  .hero p{margin:14px 0 16px;font-size:16px;line-height:1.42}
+  .cap{top:72px;left:16px;right:16px}.cap p{font-size:15px;line-height:1.35;margin-top:6px}
+  .head{padding:10px 8px}.head b{font-size:14px}
+  .row{padding:0 8px;font-size:15px}.row .own{left:8px;font-size:13px}.stueck,.loch,.row .fill{padding:0 8px}.row .plus{display:none}.row .fill{justify-content:flex-end}.loch{font-size:13px}
+  .lab{font-size:14px;border:0;background:var(--stein)}
+  .note{background:var(--gelb);bottom:0;padding:4px 10px 6px}
+}
+@media(max-height:700px) and (max-width:759px){.hero p{font-size:15px}.hero h2{font-size:36px}}
+</style>
+<section class="stage" id="stage" aria-label="Beispielvergleich"><div class="pin"><div class="licht" aria-hidden="true"><i></i></div>
+  <div class="hero" id="hero">
+    <h2>Drei Offerten für vier neue Fenster</h2>
+    <p>So kommen sie an. Jeder Betrieb benennt und sortiert seine Arbeiten anders.</p>
+  </div>
+  <div class="cap" data-cap><h2>Die Positionen geordnet</h2><p>Jetzt steht jede Arbeit bei allen drei Offerten auf derselben Zeile.</p></div>
+  <div class="cap" data-cap><h2>Bei A und C fehlen Arbeiten</h2><p>Offerte A enthält keinen Verputz und keine MWST, die Entsorgung rechnet der Betrieb nach Aufwand ab. Bei C fehlen die Fensterbänke.</p></div>
+  <div class="cap" data-cap><h2>Vollständig kostet A am meisten</h2><p>In diesem Beispiel haben wir für jede Lücke den Mittelwert der anderen Offerten eingesetzt und die MWST dazugerechnet.</p></div>
+  <div id="board" aria-hidden="true"></div>
+  <p class="sr">Beispiel: Auf dem Papier kostet Offerte A 6’110 Franken ohne MWST, Offerte C 7’512.95 und Offerte B 7’675.10. Mit ergänzten Lücken und MWST kostet A 8’053.45, C 7’999.40 und B 7’675.10.</p>
+  <p class="note">Musterbeispiel: 4 Fenster ersetzen, Beträge in CHF</p>
+</div></section>
+
+<style>
+.norm{background:var(--nacht);color:#fff;padding-block:clamp(88px,11vw,170px) clamp(56px,7vw,100px)}
+.norm h2,.tool h2,.faq h2{font-size:clamp(42px,6.2vw,92px);line-height:.95}
+.norm h2{max-width:9em}.norm h2 mark{background:linear-gradient(#0000 17%,var(--gelb) 17% 97%,#0000 97%);color:var(--ink);padding:0 .12em;margin-left:-.04em}
+.norm .lang{font-size:clamp(18px,1.5vw,22px);line-height:1.5;max-width:34em;margin:clamp(20px,2.4vw,32px) 0 clamp(36px,4.6vw,64px)}
+.norm .paar{display:grid;grid-template-columns:1fr 1fr}.norm .paar .bogen+.bogen{border-left:1px solid var(--linie)}
+.bogen{background:var(--blatt);color:var(--ink);padding:clamp(22px,3vw,44px)}
+.bogen h3{font-size:clamp(23px,2vw,30px);letter-spacing:-.025em;margin-bottom:clamp(12px,1.4vw,20px)}
+.zeile{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:15px 0;border-top:1px solid var(--linie);line-height:1.3;font-size:18px}
+.zeile b{font-weight:700;flex:none}.zeile small{text-wrap:balance}.zeile span:last-child{text-align:right}.zeile .rot{color:#ad1a08;font-weight:700}
+.zeile .gross{display:block;font-size:clamp(34px,3.6vw,54px);font-weight:750;font-stretch:112%;letter-spacing:-.045em;line-height:1}
+.zeile small{display:block;font-size:16px;color:var(--grau);margin-top:5px}
+.norm details{margin-top:26px;border:0}.norm summary{min-height:48px;font-size:17px;justify-content:flex-start}.norm details p{font-size:16px;max-width:72ch;padding:4px 0 12px;color:#dcd8cf}
+.norm :focus-visible{outline-color:var(--gelb)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top}thead th{border-bottom:2px solid var(--ink);font-size:15px;font-weight:600}
+@media(max-width:800px){.norm .paar{grid-template-columns:1fr}.norm .paar .bogen+.bogen{border-left:0;padding-top:0}}
+</style>
+<style>
+.mus{background:var(--stein);padding-block:clamp(80px,11vw,170px)}
+.mus .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,6vw,100px);align-items:center}
+.mus h2{font-size:clamp(40px,5vw,76px);line-height:.97}.mus .wrap>div>p{margin-top:20px;font-size:clamp(18px,1.5vw,21px);max-width:44ch}
+.mus ul{list-style:none;margin:26px 0 0;padding:0}.mus li{padding:12px 0;border-top:1px solid #1a1a1733;font-weight:600;line-height:1.35}.mus li:last-child{border-bottom:1px solid #1a1a1733}
+.mus .tun{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:28px}
+.mus .hinw{font-size:15px!important;color:var(--grau);line-height:1.45}
+.blaetter{position:relative;aspect-ratio:1/1.12;display:block}
+.blaetter img{position:absolute;width:62%;height:auto;aspect-ratio:210/297;background:#fff;box-shadow:0 0 0 1px #2a211c1f,0 2px 10px #2a211c26}
+.blaetter img:nth-child(1){right:0;top:0}.blaetter img:nth-child(2){right:19%;top:7%}.blaetter img:nth-child(3){left:0;top:14%}
+.wer{background:var(--blatt);padding-block:clamp(80px,11vw,170px)}
+.wer h2{font-size:clamp(40px,4.4vw,64px);line-height:.97}.wkopf{display:grid;grid-template-columns:1fr 1.3fr;gap:24px 72px;align-items:end}
+.wer .ein{font-size:clamp(20px,1.7vw,25px);line-height:1.42;letter-spacing:-.012em;max-width:36em}
+.weg{list-style:none;margin:clamp(44px,6vw,84px) 0 0;padding:0;border-bottom:1px solid var(--linie)}.weg li{display:grid;grid-template-columns:1fr 1.3fr;gap:4px 72px;align-items:baseline;padding:18px 0;border-top:1px solid var(--linie)}.weg h3{font-size:clamp(19px,1.6vw,23px);font-weight:700;letter-spacing:-.02em;line-height:1.25}.weg p{max-width:36em;line-height:1.45}
+.wer dl{margin:clamp(44px,6vw,84px) 0 0;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,5vw,72px)}.wer dl>div{padding:0 0 30px}.wer dt{font-weight:700;font-size:18px}.wer dd{margin:6px 0 0;max-width:58ch}
+@media(max-width:900px){.wkopf{grid-template-columns:1fr}.weg li{grid-template-columns:1fr}.wer dl{grid-template-columns:1fr}}
+.post2 input{display:block;width:100%;min-height:52px;margin-top:10px;padding:0 13px;font:inherit;font-weight:400;border:1px solid #8d8e86;border-radius:8px;background:#fff;color:var(--ink)}.buy .post2{margin-top:22px;padding-top:20px;border-top:1px solid var(--linie)}.post2 small{display:block;font-weight:400;font-size:15px;line-height:1.4;color:var(--grau);margin-top:3px}
+.fertig p{font-size:19px;line-height:1.5;max-width:46ch;margin-top:12px}.fertig .btn{margin-top:26px}
+.bkopf{position:relative;margin:calc(-1*clamp(20px,3.6vw,56px)) calc(-1*clamp(20px,3.6vw,56px)) 22px;padding:clamp(110px,17vw,230px) clamp(20px,3.6vw,56px) clamp(20px,2.6vw,36px);color:#fff;background:var(--nacht);border-radius:8px 8px 0 0;overflow:hidden;border-bottom:7px solid var(--gelb)}
+.bkopf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}.bkopf::after{content:"";position:absolute;inset:0;background:linear-gradient(#0e101433,#0e101459 35%,#0e1014e0 88%)}.bkopf>div,.bkopf dl{position:relative;z-index:1}
+.bkopf>div p{font-size:clamp(17px,1.5vw,21px)}#bericht .bkopf h3{font-size:clamp(46px,7vw,104px);line-height:.95}.bkopf dl{display:flex;flex-wrap:wrap;gap:14px clamp(24px,4vw,60px);margin:clamp(20px,2.6vw,34px) 0 0}.bkopf dt{font-size:14px;opacity:.85}.bkopf dd{margin:2px 0 0;font-weight:650}
+#bericht h4{font-size:clamp(24px,2.3vw,32px);font-weight:750;font-stretch:112%;letter-spacing:-.03em;margin:clamp(44px,5vw,68px) 0 14px}
+.stufen{display:grid;grid-template-columns:1fr 1.35fr;gap:0 26px;margin-top:34px}.stufen>div+div{border-left:1px solid #ffffff4d;padding-left:26px}.stufen h3{font-size:17px}.stufen b{display:block;font-size:clamp(27px,2.6vw,38px);font-weight:750;font-stretch:112%;letter-spacing:-.035em;line-height:1.1;margin:6px 0 8px}.stufen p,.betahin{font-size:16px;line-height:1.45}.betahin{margin-top:22px}.betahin mark{background:var(--gelb);color:var(--ink);font-weight:700;padding:2px 8px;margin-right:6px}
+.rep q.uns{color:var(--ink);font-weight:650}.rep q.breit{max-width:none;font-size:15px}
+.rep details table{margin-bottom:22px}.rep .num{white-space:nowrap}
+.persoen{background:var(--stein);border-radius:8px;padding:clamp(18px,2.6vw,32px);margin-top:36px}.persoen h4{margin:0 0 8px}.persoen input[type=email]{display:block;width:100%;max-width:420px;min-height:50px;margin:6px 0 14px;padding:0 14px;font:inherit;border:1px solid #8d8e86;border-radius:8px;background:#fff;color:var(--ink)}.persoen label.mail{display:block;margin-top:16px;font-weight:650}.persoen .btn{margin-top:14px}
+@media(max-width:900px){.mus .wrap{grid-template-columns:1fr}.blaetter{max-width:520px;width:100%;margin-inline:auto}}
+@media(max-width:640px){.stufen{grid-template-columns:1fr;gap:22px}.stufen>div+div{border:0;border-top:1px solid #ffffff4d;padding:22px 0 0}}
+</style>
+<section class="mus" id="muster"><div class="wrap">
+  <div>
+    <h2 data-reveal>Ein ganzer Bericht zum Ansehen</h2>
+    <p>Der Musterbericht vergleicht drei Musterofferten für ein Dach. Er zeigt die Kosten inkl. MWST, was in welcher Offerte fehlt und wo falsch gerechnet ist.</p>
+    <p>Zu jedem Punkt stehen die Stelle in der Offerte und die Quelle. Wo die Software unsicher war, ist es vermerkt. Hinten finden Sie alle Positionen und die Rückfragen an die Betriebe.</p>
+    <div class="tun"><a class="btn" href="Allesdrin-Musterbericht.pdf?v=4" target="_blank" rel="noopener">PDF öffnen</a><button class="go" id="mzeig" type="button">Auf der Website ansehen</button></div>
+    <p class="hinw">Unsere Software hat diese drei Offerten geprüft, danach haben wir das Ergebnis kontrolliert. 10 von 90 Angaben mussten wir korrigieren. Sie sind im Bericht gekennzeichnet.</p>
+  </div>
+  <a class="blaetter" href="Allesdrin-Musterbericht.pdf?v=4" target="_blank" rel="noopener" aria-label="Musterbericht als PDF öffnen"><img src="img/muster-3.jpg?v=4" alt="" loading="lazy" decoding="async"><img src="img/muster-2.jpg?v=4" alt="" loading="lazy" decoding="async"><img src="img/muster-1.jpg?v=4" alt="" loading="lazy" decoding="async"></a>
+</div><div class="wrap ausz" id="auszug" hidden>
+  <div class="akopf"><h3>Was bei Ihrem Gewerk auffallen kann</h3><label for="agw">Gewerk<select id="agw"></select></label></div>
+  <div class="bogen"><p class="avor" id="avor"></p><table role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Prüfpunkt</th><th role="columnheader" scope="col">Offerte A</th><th role="columnheader" scope="col">Offerte B</th></tr></thead><tbody role="rowgroup" id="azeilen"></tbody></table>
+  <p class="afrage" id="afrage"></p></div>
+  <div class="tun"><button class="btn" id="apick" type="button"></button><p class="hinw" id="ahin"></p></div>
+</div></section>
+<section class="gw" id="gewerke" aria-labelledby="gwt"><div class="wrap">
+  <h2 id="gwt" data-reveal>Alle Gewerke</h2>
+  <div class="verz" id="cards"></div>
+</div></section>
+<section class="norm" id="norm"><div class="wrap">
+  <h2 data-reveal>Mängel melden: <mark>2&nbsp;Jahre</mark> statt 60&nbsp;Tage</h2>
+  <p class="lang" data-reveal>Die zwei Jahre haben Sie nur, wenn im Vertrag die Norm SIA 118 vereinbart ist. Wir schauen in jeder Offerte nach, ob sie drinsteht. Offensichtliche Mängel gehören ins Abnahmeprotokoll, sonst gelten sie als genehmigt.</p>
+  <div class="paar">
+    <div class="bogen" data-reveal><h3>So lange können Sie Mängel melden</h3>
+      <div class="zeile"><b>Mit SIA 118</b><span><span class="gross">2 Jahre</span><small>jederzeit</small></span></div>
+      <div class="zeile"><b>Ohne SIA 118</b><span><span class="gross">60 Tage</span><small>ab Abnahme, bei verdeckten Mängeln ab Entdeckung</small></span></div></div>
+    <div class="bogen" data-reveal><h3>Wer zahlt, wenn es mehr Arbeit braucht?</h3>
+      <div class="zeile"><b>Pauschalpreis</b><span>der Betrieb</span></div>
+      <div class="zeile"><b>Globalpreis</b><span>der Betrieb, <span class="rot">Teuerung Sie</span></span></div>
+      <div class="zeile"><b>Einheitspreis</b><span>der Betrieb, <span class="rot">mehr Menge Sie</span></span></div>
+      <div class="zeile"><b>Regie</b><span class="rot">Sie</span></div></div>
+  </div>
+  <details><summary>Artikel und Quellen</summary><p>Nach den zwei Jahren gelten auch mit SIA 118 60 Tage ab Entdeckung. Die Ansprüche verjähren in beiden Fällen fünf Jahre nach der Abnahme. Gilt für Bauwerke, Rechtsstand 1. Januar 2026. SIA 118 Art. 163, 172–174, 179, 180; OR Art. 367, 370, 371. Quellen: <a href="https://www.sia.ch/de/cms/node/44765">SIA</a>, <a href="https://bdlegal.ch/wordpress/wp-content/uploads/2026/02/118-C1_2026_d.pdf">Korrigenda SIA 118-C1:2026</a>, <a href="https://www.haus-forum.ch/magazin/artikel/werkvertrag-sia-118-oder-or">Haus-Forum</a>.</p><p>Preisarten: SIA 118 Art. 39 bis 41 und 44 ff. Teuerung kommt auch beim Einheitspreis dazu, bei Regie nur, wenn sie vorbehalten ist. Quellen: <a href="https://www.crb.ch/_Resources/Persistent/c/8/d/3/c8d3005ac48fef1bda7f6c256069eee5ecd01cca/Praxishandbuch_I_E-Book_DE_Leseprobe.pdf">CRB Praxishandbuch</a>, <a href="https://www.walderwyss.com/assets/content/publications/230628_Walder-Wyss-Breakfast-Werkpreis_KHA.pdf">Walder Wyss</a>, <a href="https://www.mll-news.com/der-pauschalpreis-im-werkvertrag-auf-was-lasse-ich-mich-ein/">MLL</a>.</p></details>
+</div></section>
+
+<style>
+.tool{background:var(--nacht);color:#fff;padding-block:clamp(56px,7vw,100px) clamp(88px,11vw,170px)}
+.tool h2{max-width:11em}
+.tool .grid{display:grid;grid-template-columns:1.15fr 1fr;margin-top:clamp(32px,4.4vw,60px);padding:0;overflow:hidden}
+.tool fieldset,.brief{padding:clamp(22px,3vw,44px)}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:650;font-size:19px;padding:0;margin-bottom:10px}
+.ck{display:flex;gap:14px;align-items:center;min-height:54px;padding:10px 0;border-bottom:1px solid var(--linie);cursor:pointer;line-height:1.3}
+.ck input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--ink);border-radius:4px;display:grid;place-items:center;cursor:pointer}
+.ck input:checked{background:var(--ink)}
+.ck input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.tool legend{float:left;width:100%;font-size:clamp(20px,1.7vw,25px);letter-spacing:-.02em;margin-bottom:14px}.tool .ck{clear:both}.tool .ck:last-child{border:0}
+.brief{background:var(--stein);display:flex;flex-direction:column;align-items:flex-start}
+.brief .big{font-size:clamp(52px,6.4vw,92px);font-weight:750;font-stretch:112%;letter-spacing:-.05em;line-height:1}
+.brief #verdict{font-size:18px;margin:6px 0 18px}
+.brief details{width:100%;border:0;margin-bottom:auto}.brief summary{min-height:48px;font-size:17px;justify-content:flex-start}
+.brief pre{white-space:pre-wrap;font:inherit;font-size:16px;margin:4px 0 20px;padding:18px;background:var(--blatt);border-radius:4px;overflow-wrap:anywhere}
+.brief .btn{margin-top:14px;min-height:54px;padding:0 28px}
+.brief .say{min-height:1.5em;margin-top:10px;font-size:15px}
+@media(max-width:820px){.tool .grid{grid-template-columns:1fr}.tool .ck{min-height:50px;padding:7px 0}}
+</style>
+<section class="tool" id="check"><div class="wrap">
+  <h2 data-reveal>Checkliste für eine einzelne Offerte</h2>
+  <div class="grid bogen">
+    <fieldset id="checks"><legend>Haken Sie an, was klar drinsteht</legend></fieldset>
+    <div class="brief">
+      <p class="big num" id="score"></p>
+      <p id="verdict" aria-live="polite"></p>
+      <details id="mailauf"><summary>Nachricht ansehen</summary><pre id="mail"></pre></details>
+      <button class="btn" id="copy" type="button">Nachricht kopieren</button>
+      <p class="say" id="copied" role="status"></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.buy{background:var(--gelb);padding-block:clamp(72px,10vw,130px)}
+.buy .cols{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(36px,6vw,88px);align-items:start}
+.buy h2{font-size:clamp(42px,5vw,78px);line-height:.95}.buy .kosten{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:28px;line-height:1.45}.buy .kosten b{font-size:clamp(34px,3.4vw,50px);font-weight:750;font-stretch:112%;letter-spacing:-.04em;line-height:1}.buy .kosten mark{background:var(--gelb);color:var(--ink);font-weight:700;padding:0 .3em}
+.buy .was{margin-top:26px;font-size:clamp(18px,1.5vw,22px);line-height:1.45;max-width:30em}
+.buy form{background:var(--blatt);padding:clamp(20px,3.2vw,44px)}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0 8px}
+.slot{position:relative;aspect-ratio:.72;border:2px dashed #8d8e86;background:var(--stein);display:flex;flex-direction:column;justify-content:flex-end;padding:8px;font-size:14px;line-height:1.2;overflow:hidden;cursor:pointer;transition:transform .5s cubic-bezier(.34,1.56,.64,1),border-color .2s}
+.slot:hover{border-color:var(--ink)}
+.slot b{position:absolute;left:9px;top:7px;font-size:clamp(22px,2.6vw,34px);letter-spacing:-.03em;line-height:1}
+.slot.full{background:#fff;border:2px solid var(--ink);transform:rotate(-2deg)}.slot.full:nth-child(even){transform:rotate(1.6deg)}
+.slot.full::before{content:"";position:absolute;left:9px;right:9px;top:44px;height:34%;background:repeating-linear-gradient(#cfd0c8 0 2px,transparent 2px 10px)}
+.slot span{position:relative;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.drag .slot:not(.full){border-color:var(--rot);background:#fbeeb0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:20px}
+.fields label,.buy .lab2{font-weight:650;font-size:16px;display:block}
+.fields select,.fields input{width:100%;height:50px;margin-top:6px;border:2px solid var(--ink);border-radius:4px;background:#fff;font:inherit;padding:0 12px;color:var(--ink)}
+.sumline{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;font-weight:700;font-size:21px;margin:22px 0 16px;letter-spacing:-.015em}
+.projekt{margin-top:26px;padding-top:22px;border-top:1px solid var(--linie);min-width:0}.projekt legend{float:left;width:100%}.projekt .fields{clear:both;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));align-items:end}.projekt small{display:block;font-weight:400;font-size:15px;line-height:1.4;color:var(--grau);margin-top:3px}
+.wunsch{margin-top:26px;padding-top:22px;border-top:1px solid var(--linie)}.wunsch small{display:block;font-weight:400;font-size:15px;line-height:1.4;color:var(--grau);margin-top:3px}
+.wunsch textarea{display:block;width:100%;min-height:168px;margin-top:10px;border:2px solid var(--ink);border-radius:4px;background:#fff;font:inherit;font-weight:400;line-height:1.4;padding:11px 12px;color:var(--ink);resize:vertical}.wunsch textarea::placeholder{color:#6f7068}
+.wunsch .zahl{font-size:14px;color:var(--grau);text-align:right;margin:4px 0 14px}
+.fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}.foto{position:relative;aspect-ratio:1;border:2px dashed #8d8e86;border-radius:4px;background:var(--stein);font:inherit;font-size:14px;line-height:1.2;color:var(--ink);padding:6px;cursor:pointer;overflow:hidden}
+.foto:hover{border-color:var(--ink)}.foto.voll{border:2px solid var(--ink);padding:0}.foto img{width:100%;height:100%;object-fit:cover;display:block}.foto i{position:absolute;right:4px;top:4px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-size:18px;line-height:25px;text-align:center}.foto:disabled{opacity:.45;cursor:default}
+.buy form .btn{width:100%;min-height:56px;font-size:17px}
+.buy .msg{min-height:1.4em;margin-top:12px;font-size:16px}
+@media(max-width:900px){.buy .cols{grid-template-columns:1fr}}
+@media(max-width:480px){.slots{gap:6px}.slot{padding:5px;font-size:13px}.slot span{-webkit-line-clamp:2}.slot.full::before{left:5px;right:5px;top:36px;height:26%}.slot b{left:6px}}
+</style>
+
+
+<style>
+.swipe{display:none}@media(max-width:700px){.swipe{display:block}}
+.rep{scroll-margin-top:84px}
+.zust{margin-top:24px;padding-top:8px;border-top:1px solid var(--linie)}.zust .ck{align-items:flex-start;gap:12px;min-height:0;padding:9px 0;border:0;font-size:16px;line-height:1.4}.zust .ck input{width:22px;height:22px}.zust .ck input:checked::after{width:6px;height:11px}
+.mehr{border:0;margin:4px 0 0;font-size:15px;line-height:1.5}.mehr summary{min-height:44px;justify-content:flex-start;gap:8px;font-size:15px;font-weight:600;letter-spacing:0;color:var(--grau)}.mehr summary::after{font-size:20px}.mehr p{margin:0;padding:0 0 12px;max-width:none;color:var(--grau)}.mehr b{color:var(--ink)}
+.fine{font-size:14px;line-height:1.45;color:var(--grau);margin-top:10px}
+#demo{margin-top:8px}
+.rep{background:var(--blatt);margin-top:clamp(28px,4vw,56px);padding:clamp(20px,3.6vw,56px);outline:0}
+.rep h3{font-size:clamp(28px,3.4vw,46px);font-weight:750;font-stretch:112%;letter-spacing:-.035em;line-height:1.02}
+.rep h4{font-size:22px;letter-spacing:-.02em;margin:40px 0 4px;line-height:1.2}
+.rep .cardsr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:28px}
+.rep .of{background:var(--stein);padding:18px}.rep .of b{display:block;font-size:16px;overflow-wrap:anywhere;line-height:1.25}
+.rep .of .n{font-size:58px;font-weight:750;font-stretch:112%;letter-spacing:-.05em;line-height:1;margin-top:12px}
+.rep .of p{font-size:15px;line-height:1.4}
+.rep .scroll{overflow-x:auto;margin-top:12px}
+.rep table{margin:0;min-width:560px}.rep tr{display:table-row;padding:0}.rep thead{display:table-header-group}
+.rep td,.rep th{display:table-cell!important;padding:12px 14px 12px 0!important;font-size:15px!important;border-bottom:1px solid var(--linie)!important}
+.rep td::before{content:none!important}.rep td:first-child{font-size:16px!important;font-weight:650;width:34%}
+.st{white-space:nowrap;font-weight:650}.st.F,.st.X{color:var(--rot)}.st.N{color:var(--grau);font-weight:400}.st.U{background:var(--gelb);padding:0 .3em;margin-left:-.3em}.rep .satz{margin-top:14px;font-size:18px;line-height:1.5;max-width:62ch}.rep td.betrag{font-size:clamp(20px,1.9vw,27px)!important;font-weight:750;font-stretch:112%;letter-spacing:-.03em}.rep td.gruppe{padding-top:26px!important}.kosten table,table.kosten{table-layout:fixed}.kosten td:first-child,.kosten th:first-child{width:27%!important}.rep td.rotz{color:var(--rot);font-weight:700}
+.rep q{display:block;font-weight:400;font-size:13px;line-height:1.35;color:var(--grau);white-space:normal;max-width:26ch;quotes:none}
+.rep pre{white-space:pre-wrap;font:inherit;font-size:16px;background:var(--stein);padding:18px;margin:10px 0;overflow-wrap:anywhere}
+.rep .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.bar2{height:6px;background:var(--stein);margin-top:20px}.bar2 i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);transition:transform .4s cubic-bezier(.23,1,.32,1)}
+.rep .warn{border:2px solid var(--rot);padding:12px 14px;margin-top:16px;font-size:16px}
+.faq{background:var(--nacht);color:#fff;padding-block:clamp(88px,11vw,170px)}
+.faq .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:36px 72px}
+details{border-bottom:1px solid var(--linie)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:68px;font-weight:650;font-size:20px;letter-spacing:-.015em;line-height:1.25}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:30px;font-weight:400;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 40px 24px 0;max-width:62ch}
+@media(max-width:820px){.faq .wrap{grid-template-columns:1fr}}
+</style>
+<section class="wer" id="wer"><div class="wrap">
+  <div class="wkopf"><h2 data-reveal>Wer dahintersteht</h2>
+    <div><img src="logo/imhof-solutions.svg" alt="Logo von Imhof Solutions" width="88" height="88" loading="lazy" class="wlogo"><p class="ein">Wir sind Imhof Solutions aus Laufen. Unser Inhaber Steven Imhof hat als Zimmermann begonnen und war danach Vorarbeiter. Er hat sich stetig weitergebildet, zuerst zum diplomierten Kaufmann VSH und zurzeit zum Techniker HF Bauplanung. Als Gesamtbauleiter hat er mehrere Jahre lang Einfamilienhäuser und Mehrfamilienhäuser betreut. Mit Allesdrin helfen wir Privatpersonen, ihre Offerten so genau zu lesen und zu verstehen wie jemand vom Bau.</p></div></div>
+  <dl>
+      <div><dt>Entwicklung</dt><dd>Wir entwickeln unsere Software selbst. Im Bericht steht zu jedem Prüfpunkt, auf welches Gesetz, welche Norm oder welche Praxis er sich stützt.</dd></div>
+      <div><dt>Wie genau die Prüfung ist</dt><dd>Bei 4 neuen Testofferten waren 106 von 108 Prüfpunkten richtig (Stand 26. Dezember 2026). Es waren Musterofferten, bei echten können mehr Fehler vorkommen.</dd></div>
+      <div><dt>Wenn die Software unsicher ist</dt><dd>Wir erhalten eine Meldung, vergleichen die Stellen mit Ihren Offerten und korrigieren den Bericht. Sie bekommen ihn erst, wenn wir ihn freigegeben haben.</dd></div>
+      <div><dt>Verantwortung</dt><dd>Verantwortlich ist Imhof Solutions. Die Adresse steht im <a href="impressum">Impressum</a>. Was bei einem Fehler gilt, steht in den <a href="nutzung">Nutzungsbedingungen</a>. Wenn Sie einen Fehler finden, schreiben Sie uns bitte an <a href="mailto:info@allesdrin.ch">info@allesdrin.ch</a>.</dd></div>
+  </dl>
+</div></section>
+<style>.rat{background:var(--stein);padding-block:clamp(70px,9vw,140px)}.rat ul{list-style:none;margin:clamp(28px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,5vw,72px)}.rat li{border-top:1px solid #b9b2a3}.rat li a{display:block;padding:18px 0;font-weight:650;font-size:clamp(18px,1.5vw,21px);line-height:1.3;letter-spacing:-.015em;text-decoration:none}.rat li a:hover{text-decoration:underline}@media(max-width:760px){.rat ul{grid-template-columns:1fr}}</style>
+<section class="rat" id="ratgeber"><div class="wrap"><h2 data-reveal>Offerten verstehen</h2><ul><li><a href="/ratgeber/offerte-pruefen-lassen">Handwerkerofferte prüfen lassen: Wer hilft und worauf es ankommt</a></li><li><a href="/ratgeber/bauofferte-begriffe">Bauseits, Regie, Kostendach: Begriffe in der Offerte erklärt</a></li><li><a href="/ratgeber/offerte-zu-teuer">Ist meine Handwerkerofferte zu teuer? So finden Sie es heraus</a></li><li><a href="/ratgeber/offerten-vergleichen">Handwerkerofferten vergleichen: so gehen Sie vor</a></li><li><a href="/ratgeber/kostenvoranschlag-ueberschritten">Kostenvoranschlag überschritten: Was müssen Sie bezahlen?</a></li><li><a href="/ratgeber/pauschalpreis-einheitspreis-regie">Pauschalpreis, Einheitspreis oder Regie: Wer trägt die Mehrkosten?</a></li><li><a href="/ratgeber/maengel-melden-sia-118">Baumängel melden: 60 Tage oder 2 Jahre?</a></li><li><a href="/ratgeber/dachsanierung-offerte">Offerte für die Dachsanierung prüfen: Das muss drin sein</a></li><li><a href="/ratgeber/badsanierung-offerte">Offerte für die Badsanierung prüfen: Das muss drin sein</a></li><li><a href="/ratgeber/fenster-ersetzen-offerte">Offerte für neue Fenster prüfen: Das muss drin sein</a></li><li><a href="/ratgeber/waermepumpe-offerte">Offerte für die Wärmepumpe prüfen: Das muss drin sein</a></li></ul></div></section>
+<section class="faq" id="fragen"><div class="wrap">
+  <h2>Häufige Fragen</h2>
+  <div>
+    <details><summary>Was heisst Beta?</summary><p>Die Prüfung läuft, aber noch nicht viele echte Offerten sind durchgegangen. Rechnen Sie mit Fehlern und prüfen Sie wichtige Punkte selbst nach. Während der Beta ist der vollständige Bericht gratis, und es wird nichts automatisch kostenpflichtig.</p></details>
+    <details><summary>Was ist der Unterschied zwischen automatischer Prüfung und persönlicher Durchsicht?</summary><p>Bei der automatischen Prüfung für CHF 29.– erstellt unsere Software den Bericht. Wir kontrollieren nur Stellen, bei denen sie unsicher ist. Bei der persönlichen Durchsicht vergleicht ein ehemaliger Gesamtbauleiter jeden Punkt des Berichts mit Ihren Offerten. Sie kostet CHF 79.– für 2 bis 3 Offerten und CHF 129.– für 4 bis 5 Offerten. Beides ist erst ab Verkaufsstart kostenpflichtig.</p></details>
+    <details><summary>Gibt es ein Angebot für Verwaltungen?</summary><p>Ja, geplant ist ein Abo für CHF 99.– pro Monat mit unbegrenzten automatischen Prüfungen für die Liegenschaften, die Sie verwalten. Es umfasst nur die automatische Prüfung. Eine persönliche Durchsicht ist nicht dabei, unsichere Stellen sind im Bericht markiert. Das Abo ist noch nicht bestellbar. Schreiben Sie uns an info@allesdrin.ch, wenn wir Sie vormerken sollen.</p></details>
+    <details><summary>Wer prüft meine Offerten?</summary><p>Unsere Software. Sie nutzt KI und läuft bei Infomaniak in der Schweiz. Zu jeder gefundenen Leistung muss sie die Stelle in der Offerte zitieren. Steht das Zitat nicht im Text, gilt der Punkt als unsicher. Die Summen rechnet ein separates Programm nach. Unsichere Berichte kontrolliert Imhof Solutions persönlich, bevor sie verschickt werden.</p></details>
+    <details><summary>Wie und wann erhalte ich den Bericht?</summary><p>Als PDF an Ihre E-Mail-Adresse. Ist unsere Software bei allen Punkten sicher, kommt er direkt nach der Prüfung. Ist sie unsicher, kontrolliert ihn zuerst Imhof Solutions. Dann erhalten Sie sofort eine Bestätigung per E-Mail. Die Kontrolle dauert länger, eine Frist können wir nicht zusichern. Schauen Sie auch im Spam-Ordner nach.</p></details>
+    <details><summary>Was, wenn die Software einen Fehler macht?</summary><p>Rechnen Sie damit. Zu dem, was die Software gefunden hat, steht das Zitat, und Sie können es in der Offerte nachschlagen. Klären Sie offene Punkte mit dem Betrieb, bevor Sie unterschreiben. Die Haftung ist in den <a href="nutzung">Nutzungsbedingungen</a> geregelt.</p></details>
+    <details><summary>Was passiert mit meinen Dateien?</summary><p>Ihr Browser liest den Text aus der Datei. Unser Server entfernt erkennbare E-Mail-Adressen und Telefonnummern und gibt den Text an unsere Software weiter. Bei Scans wird das Bild der Seite gesendet. Ihre Beschreibung und Ihre Bilder vom Raum gehen ebenfalls an die Software. Standortdaten in den Bildern entfernt Ihr Browser vorher. Ist die Software unsicher, liegen Ihre Offerten für die Kontrolle auf dem Server in der Schweiz, bis der Bericht verschickt ist, höchstens 14 Tage. Zur Verbesserung der Software speichert Allesdrin höchstens 24 Monate nur das Prüfergebnis. Text, Preise und Bilder Ihrer Offerten gehören nicht dazu. Die Software nutzt KI und läuft in Schweizer Rechenzentren von Infomaniak. Infomaniak speichert den Inhalt nur, solange die Prüfung läuft, und trainiert damit keine Modelle.</p></details>
+    <details><summary>Was heisst «gleiche Ausführung»?</summary><p>Alle Offerten betreffen dasselbe Objekt und dieselbe Arbeit, zum Beispiel ein Steildach mit gleicher Dämmung und Ziegeln. Offerten für zwei verschiedene Lösungen sind zwei Vergleiche.</p></details>
+    <details><summary>Muss der Betrieb die SIA 118 akzeptieren?</summary><p>Nein. Sie gilt nur, wenn beide Seiten sie vereinbaren. Fehlt sie in der Offerte, schlägt der Nachfragetext vor, sie in den Werkvertrag aufzunehmen.</p></details>
+    <details><summary>Ersetzt das eine Fachperson?</summary><p>Nein. Wir ordnen die Offerten und zeigen, was offen ist. Ob eine Lösung technisch stimmt oder ein Vertrag rechtlich hält, muss eine Fachperson beurteilen.</p></details>
+  </div>
+</div></section>
+
+<style>
+.end{background:var(--rot);color:#fff;padding-top:clamp(72px,10vw,130px)}
+.end .top{display:grid;grid-template-columns:1.2fr 1fr;gap:36px 72px;align-items:end}
+.end h2{font-size:clamp(42px,6.2vw,92px);line-height:.95}.end .btn{min-height:60px;padding:0 32px;font-size:19px;justify-self:end}
+.end :focus-visible{outline-color:#fff}
+.fit{overflow:hidden;margin-top:clamp(48px,8vw,100px)}
+.fit span{display:inline-block;white-space:nowrap;font-size:100px;line-height:.92;padding-bottom:.08em}
+footer{border-top:1px solid #ffffff59;padding-block:22px 30px;font-size:14px}
+footer p{max-width:90ch}
+@media(max-width:820px){.end .top{grid-template-columns:1fr}.end .btn{justify-self:stretch}}
+</style>
+<section class="end"><div class="bild" aria-hidden="true"><div><picture><source media="(max-aspect-ratio:9/10)" srcset="film/ganz-p-hell.jpg?v=2"><img src="film/ganz-l-hell.jpg?v=2" alt="" loading="lazy" decoding="async"></picture><div class="licht"><i></i></div></div></div><div class="wrap">
+  <div class="top"><h2>Unterschreiben Sie erst, wenn alles drin ist.</h2><a class="btn" href="#pruefen">Meine Offerten prüfen</a></div>
+  <div class="fit" id="fit"><svg class="logo" viewBox="0 -174.8 751.2 274.2" aria-hidden="true" focusable="false" preserveAspectRatio="xMinYMid meet"><use href="#marke1"/><rect class="k1" x="385.4" y="-174.8" width="365.8" height="214.8"/><path class="k2" pathLength="100" d="M390.4 35.0V-169.8H746.2V35.0Z"/><use class="k3" href="#marke2"/><use href="#zeile"/></svg></div>
+  <footer><p><a href="/ratgeber">Ratgeber</a><a href="impressum">Impressum</a><a href="datenschutz">Datenschutz</a><a href="nutzung">Nutzungsbedingungen</a><a href="agb">AGB</a></p><p style="display:flex;flex-wrap:nowrap;align-items:center;gap:16px;margin-top:14px"><img src="logo/imhof-solutions.svg" alt="" width="48" height="48" loading="lazy" style="width:48px;height:48px"><span>© 2026 Imhof Solutions</span></p></footer>
+</div></section>
+<style>
+/* ---------- Schreibtisch: Papier, Fensterlicht, Nacht ---------- */
+.licht{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.licht i{position:absolute;inset:-60vmax;will-change:transform;background:
+ repeating-linear-gradient(64deg,var(--l0) 0 27vmax,var(--l1) 30vmax 38vmax,var(--l0) 41vmax 62vmax),
+ repeating-linear-gradient(162deg,var(--l0) 0 31vmax,var(--l1) 33vmax 36vmax,var(--l0) 38vmax 66vmax);--l0:#3e4a5c00;--l1:#3e4a5c38}
+.pin .licht{z-index:2}.pin .licht i,.bild .licht i{--l0:#0d121b00;--l1:#0d121b73}
+.nav.y{background:#1d1613e6;color:#fff}
+.nav:not(.solid) .btn{background:#fff;color:var(--ink)}
+.buy form,.rep{border-radius:8px;box-shadow:0 1px 0 #2a211c1f,0 28px 50px -28px #2a211c80}
+
+.gw{background:var(--nacht);color:#fff;padding-bottom:calc(18vh + 96px)}
+.tabs{background:var(--nacht)}.tabs button.t{color:#fff}.tabs button.t:hover,.tabs button.t[aria-pressed=true]{color:var(--gelb)}
+.tabs .btn{background:#fff;color:var(--ink)}.count{color:#c9c6be}
+.gw :focus-visible{outline-color:var(--gelb)}.gw .sheet :focus-visible{outline-color:var(--rot)}
+.cards{grid-template-columns:repeat(3,1fr);gap:clamp(8px,.8vw,14px);padding-inline:clamp(16px,5vw,96px)}
+.card{height:auto;min-height:0;aspect-ratio:3/4.1;border-radius:8px;top:calc(var(--k,0)*9vh)}
+.card::after{background:linear-gradient(#0e101400 40%,#0e1014d9)}
+.card .tx{left:20px;right:20px;bottom:14px}.card h3{font-size:clamp(27px,2.7vw,44px)}.card .tx p{font-size:clamp(16px,1.25vw,19px);line-height:1.35}
+.sheet{top:auto;left:0;width:100%;height:92%;transform:translateY(101%);padding:clamp(20px,2vw,32px);border-radius:8px 8px 0 0}
+.sheet h4{font-size:clamp(20px,1.7vw,25px)}.sheet li{padding:clamp(8px,.85vw,14px) 0;font-size:clamp(16px,1.2vw,18px)}
+@media(max-width:1000px) and (min-width:701px){.cards{grid-template-columns:repeat(2,1fr)}.card{top:calc(var(--m,0)*9vh)}}
+@media(max-width:700px){.cards{grid-template-columns:1fr;gap:12px}.gw{padding-bottom:88px}.card{top:0;aspect-ratio:4/5;margin-right:12%}.card.r{margin:0 0 0 12%}}
+
+.stage{margin-top:0;background:var(--nacht);color:#fff}
+.pin{background:linear-gradient(var(--nacht),#14171c00 34%),#2b211c url(film/tisch.jpg) center/cover}
+.hero,.cap{z-index:4}.paper{color:var(--ink);border-radius:2px;box-shadow:0 1px 0 #0003,0 26px 40px -16px #000b}
+.paper .row,.paper .head{border-radius:2px}
+.lab{border-color:#ffffff4d}
+@media(max-width:759px){.lab{color:var(--ink)}.note{background:#1d1613}}
+
+
+.buy,.end{position:relative;background:var(--nacht);color:#fff;padding:0}
+.bild{position:absolute;inset:0}.bild>div{position:sticky;top:0;height:100svh;max-height:100%;overflow:hidden}.buy .bild img{filter:blur(5px);scale:1.04}
+.bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bild>div::after{content:"";position:absolute;inset:0;background:#0e1014bd}
+.buy>.wrap,.end>.wrap{position:relative}
+.buy>.wrap.cols{padding-block:clamp(110px,13vh,160px) clamp(56px,8vh,110px)}.buy>.wrap:last-child{padding-bottom:clamp(40px,8vh,110px)}
+#run{background:var(--gelb);color:var(--ink)}@media(hover:hover) and (pointer:fine){#run:hover{background:#ffe14d}}.buy form,.rep{color:var(--ink)}.rep{margin-top:0}
+.buy h2:focus-visible,.buy .cols>div :focus-visible{outline-color:#fff}
+
+.faq details{border-color:#ffffff40}.faq :focus-visible{outline-color:var(--gelb)}.faq summary{min-height:76px;font-size:clamp(20px,1.7vw,25px)}.faq summary::after{color:var(--gelb)}
+.end>.wrap{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:clamp(120px,20vh,200px)}
+.end .btn{background:var(--gelb);color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.nav:not(.solid) .btn:hover,.tabs .btn:hover{background:#dedbd3}.end .btn:hover{background:#ffe14d}}
+
+.logo{display:block;fill:currentColor;overflow:visible}.logo .k1{fill:#f7d117}.logo .k2{fill:none;stroke:#f7d117;stroke-width:10}.logo .k3{fill:#1a1a17}
+.nav .mark{padding:7px 0}.nav .logo{height:36px;width:auto}
+.fit{overflow:visible;margin-bottom:clamp(24px,4vw,48px)}.fit .logo{width:100%;max-height:38svh;height:auto}
+@media(prefers-reduced-motion:no-preference){
+.nav .k2,.zu .k2{stroke-dasharray:100 100;animation:zu .75s .35s cubic-bezier(.65,0,.35,1) both}
+.nav .k1,.zu .k1{animation:voll .22s 1.05s ease-out both}.nav .k3,.zu .k3{animation:schrift .22s 1.05s ease-out both}
+.js .fit:not(.zu) :is(.k1,.k2){opacity:0}.js .fit:not(.zu) .k3{fill:currentColor}}
+@keyframes zu{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}@keyframes voll{from{opacity:0}to{opacity:1}}@keyframes schrift{from{fill:currentColor}to{fill:#1a1a17}}
+</style>
+<style>
+/* ---------- Kopfleiste und Menü ---------- */
+.nav,.nav.y,.nav.solid{background:var(--blatt);color:var(--ink);box-shadow:0 1px 0 var(--linie)}.nav.off{transform:none}
+.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;max-width:none}
+.nav .mark{margin:0;padding:6px 0}.nav .logo{height:46px}.logo.gross{flex:0 1 40svh;min-height:0;width:min(100%,980px);height:auto;margin:0 auto auto}@media(max-height:460px){.logo.gross{display:none}}.macro .tx{padding-top:calc(64px + clamp(20px,5svh,56px))}
+.nav .btn,.nav:not(.solid) .btn,.nav:not(.solid):not(.y) .btn{justify-self:end;background:var(--ink);color:#fff}
+.auf{justify-self:start;display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 10px 0 0;border:0;background:none;color:inherit;font:600 16px/1 Archivo,Arial,sans-serif;cursor:pointer}
+.auf i{width:24px;height:10px;border:solid;border-width:2px 0;transition:height .2s var(--out)}
+.btn .kurz{display:none}.tabs{top:64px}.tabs .btn{display:none}
+@media(hover:hover) and (pointer:fine){.auf:hover i{height:14px}.nav .btn:hover,.nav:not(.solid) .btn:hover{background:#3a3a34}}
+@media(max-width:560px){.auf span,.btn .lang{display:none}.btn .kurz{display:inline}.auf{width:48px}.nav .btn{padding:0 18px}}
+.menu{position:fixed;inset:0 auto 0 0;width:min(520px,100%);max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:var(--blatt);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;transform:translateX(-100%);transition:transform .32s cubic-bezier(.32,.72,0,1),display .32s allow-discrete,overlay .32s allow-discrete}
+.menu[open]{display:flex;flex-direction:column;transform:none}@starting-style{.menu[open]{transform:translateX(-100%)}}
+.menu::backdrop{background:#0e1014a6}
+.menu .oben{position:sticky;top:0;z-index:1;flex:none;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 clamp(16px,6vw,32px) 0 clamp(6px,4vw,22px);background:var(--blatt);font-size:15px;color:var(--grau)}
+.menu .x{position:relative;right:auto;top:auto;background:none}
+.menu .inh{padding:10px clamp(16px,6vw,32px) 28px;display:flex;flex-direction:column;flex:1}
+.kach{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kach button{position:relative;aspect-ratio:1.26;padding:0;border:0;border-radius:8px;overflow:hidden;background:#222;cursor:pointer}
+.kach img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .6s var(--out)}
+.kach span{position:absolute;inset:auto 0 0;padding:34px 14px 12px;background:linear-gradient(transparent,#0d0d0bd9);color:#fff;font:700 18px/1.2 Archivo,Arial,sans-serif;text-align:left}
+@media(hover:hover) and (pointer:fine){.kach button:hover img{scale:1.04}.kap a:hover{text-decoration:underline}}
+.kap{list-style:none;margin:22px 0 28px;padding:0}
+.kap a{display:flex;align-items:center;justify-content:space-between;min-height:56px;font-size:21px;font-weight:700;letter-spacing:-.02em;text-decoration:none}
+.kap a::after{content:"";flex:none;width:10px;height:10px;margin-right:4px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.menu .recht{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:auto;padding-top:14px;border-top:1px solid var(--linie);font-size:15px}.menu .recht a{padding:11px 0;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.menu{transition:none}}
+/* ---------- Offertenliste ---------- */
+.slots{display:block;margin:14px 0 8px;border:1px solid var(--linie);border-radius:8px;background:#fff;overflow:hidden}
+.slot,.slot.full,.slot.full:nth-child(even){aspect-ratio:auto;display:grid;grid-template-columns:40px 1fr 24px;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 16px;border:0;background:#fff;color:var(--ink);font:600 17px/1.3 Archivo,Arial,sans-serif;text-align:left;transform:none;transition:background .2s}
+.slots .slot+.slot{border-top:1px solid var(--linie)}.slot.full::before{content:none}
+.slot b{position:static;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--stein);font-size:17px;font-weight:700;letter-spacing:0}
+.slot.full b{background:var(--ink);color:#fff}.slot:not(.full) b{background:var(--gelb)}
+.slot span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.slot small{display:block;font-size:14px;font-weight:400;color:var(--grau);white-space:normal}
+.slot i{position:relative;width:20px;height:20px}.slot i::before,.slot i::after{content:"";position:absolute;left:1px;top:9px;width:18px;height:2px;background:currentColor}.slot i::after{transform:rotate(90deg)}.slot.full i{rotate:45deg}
+.drag .slot:not(.full){background:#fbeeb0}
+@media(hover:hover) and (pointer:fine){.slot:hover{background:#f7f4ec}}
+.foto{border:1px solid var(--linie);border-radius:8px;background:#fff;font-weight:600;color:var(--ink)}.foto.voll{border:0}.foto:disabled{display:none}
+.fields select,.fields input,.wunsch textarea{border:1px solid #8d8e86;border-radius:8px}
+/* ---------- Fusszeile ---------- */
+footer p{display:flex;flex-wrap:wrap;gap:0 40px;max-width:none;font-size:17px}footer a{padding:12px 0;font-weight:600;text-decoration:none}
+@media(hover:hover) and (pointer:fine){footer a:hover{text-decoration:underline}}
+@media(max-width:560px){footer p{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;font-size:16px}}
+</style>
+<style>
+/* ---------- Offerten prüfen: Text, Formular, Preise ---------- */
+.buy .cols{grid-template-areas:"t f" "p f";grid-template-rows:auto 1fr;row-gap:0}.ktext{grid-area:t}.buy form{grid-area:f}.preise{grid-area:p;margin-top:30px}
+.preise .betahin{margin:0;max-width:34em}
+.tarife{margin:26px 0 0;padding:0;list-style:none}
+.tarife li{display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:baseline;padding:18px 0;border-top:1px solid rgba(255,255,255,.3)}
+.tarife h3{font-size:19px}
+.tarife b{font-size:clamp(23px,2.1vw,30px);font-weight:750;font-stretch:112%;letter-spacing:-.03em;line-height:1.1;text-align:right;white-space:nowrap}.tarife b small{font-size:15px;font-weight:600;letter-spacing:0;font-stretch:100%}
+.tarife p{grid-column:1/-1;font-size:16px;line-height:1.45;max-width:56ch}.tarife a{display:inline-block;padding:4px 0;font-weight:700}
+@media(max-width:900px){.buy .cols{grid-template-columns:1fr;grid-template-areas:"t" "f" "p";grid-template-rows:none}.ktext{margin-bottom:30px}.preise{margin-top:44px}}
+/* ---------- Gewerke kompakt ---------- */
+.gw{padding-bottom:clamp(40px,5vw,80px)}
+@media(min-width:1001px){.cards{grid-template-columns:repeat(4,1fr)}.card{top:0;aspect-ratio:1/1.12}.card h3{font-size:clamp(24px,2.1vw,34px)}.card .tx p{font-size:16px}.sheet{height:100%;padding:18px 20px}.sheet h4{font-size:18px;margin-bottom:6px}.sheet li{padding:7px 0;font-size:15px;line-height:1.25}.sheet .go{margin-top:8px}.sheet .x{right:6px;top:4px}}
+@media(max-width:1000px) and (min-width:701px){.card{top:0;aspect-ratio:1/1}}
+@media(max-width:700px){.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding-left:16px;padding-inline:16px}.cards::-webkit-scrollbar{display:none}.card,.card.r{flex:none;width:76vw;margin:0;aspect-ratio:4/4.9;scroll-snap-align:start}.gw{padding-bottom:64px}}
+/* ---------- Auszug je Gewerk ---------- */
+.ausz.wrap{display:block;margin-top:clamp(56px,7vw,110px)}.ausz[hidden]{display:none}
+.akopf{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between;align-items:end;margin-bottom:24px}.akopf h3{font-size:clamp(28px,3vw,46px);font-weight:750;font-stretch:112%;letter-spacing:-.035em;line-height:1.02;max-width:14em}
+.akopf label{font-weight:650;font-size:16px;flex:0 1 300px}.akopf select{display:block;width:100%;height:52px;margin-top:6px;border:1px solid #8d8e86;border-radius:8px;background:#fff;font:inherit;padding:0 12px;color:var(--ink)}
+.ausz .avor{margin-top:0;font-weight:650;font-size:19px;margin-bottom:14px}.ausz td,.ausz th{padding:13px 18px 13px 0;line-height:1.3;width:33%;overflow-wrap:break-word;hyphens:auto}.ausz table{table-layout:fixed}.ausz tbody td{border-bottom:1px solid var(--linie)}.ausz tbody td:first-child{font-weight:650}.ausz tbody tr{height:74px}
+.ausz .st{display:inline-block}.ausz td small{display:block;font-size:15px;color:var(--grau);margin-top:2px;line-height:1.35}
+.ausz .afrage{margin-top:22px;max-width:62ch}.ausz .tun{margin-top:24px}.ausz .hinw{flex:1 1 320px;margin:0;max-width:62ch}
+@media(max-width:560px){.akopf label{flex-basis:100%}.ausz .bogen{padding:20px 16px}.ausz td,.ausz th{padding-right:10px;font-size:16px}.ausz td small{font-size:14px}}
+</style>
+<style>
+/* ---------- Handy: Kopfleiste ohne Überlappung, Querformat ---------- */
+#nav .btn{white-space:nowrap}
+@media(max-width:700px),(max-height:559px) and (min-width:560px) and (max-width:1000px){
+#nav .wrap{grid-template-columns:auto auto 1fr;gap:clamp(4px,2vw,16px)}#nav .mark{justify-self:start}#nav .rechts{gap:clamp(2px,1vw,10px)}}
+.fang .kopf{flex-wrap:wrap;gap:0 12px}.fang .kopf span,.fang .post b,.fang mark,.head b{white-space:nowrap}@media(max-width:759px) and (max-height:639px){.head{height:76px;padding-top:7px}.note{font-size:11px;padding-inline:4px}}@media(max-width:359px){.head{padding-inline:6px}.head b{font-size:13px}.head small{font-size:12px}}@media(max-width:430px){.fang .kopf{font-size:clamp(12px,3.6vw,16px)}.end h2{font-size:clamp(30px,10vw,42px)}#nav .logo{height:clamp(34px,11vw,46px)}#nav .auf{width:40px;padding:0}#nav .sprache>button{min-width:44px;padding:0 5px;gap:5px}#nav .btn{padding:0 clamp(11px,3.6vw,16px);font-size:clamp(15px,4.1vw,16px)}}
+@media(max-height:559px) and (min-width:560px) and (max-width:1000px){
+.macro .tx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:clamp(24px,5vw,56px);align-items:center;justify-items:start;text-align:left;padding:64px clamp(16px,5vw,56px) 0}
+#mtx .logo.gross{display:block;grid-row:1/-1;width:100%;margin:0}
+.macro .tx h1{grid-row:2;margin:0;font-size:clamp(28px,4.4vw,42px)}.macro .tx p{grid-row:3;margin:10px 0 6px;font-size:16px;line-height:1.45}.macro .tx .go{grid-row:4}
+.fang .halte{min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto;align-content:center;gap:16px clamp(20px,4vw,48px);padding:44px clamp(16px,5vw,56px)}
+.fang h2{font-size:clamp(28px,4.6vw,44px);align-self:end}.fang .zettel{grid-row:span 2;align-self:center;padding:14px 18px;rotate:.8deg}
+.fang .kopf{font-size:clamp(13px,2.1vw,16px)}.fang .post,.fang .gegen{font-size:16px}.fang .post{padding:6px 0}.fang .fzahl{font-size:48px;margin:2px 0 8px}.fang .gegen{padding-top:9px}
+.fang .tun{align-self:start;align-items:flex-start;text-align:left}.fang .btn{min-height:52px;padding:0 24px;font-size:17px}
+.pin{min-height:0}
+.hero{top:84px;left:16px;right:auto;width:44vw;transform:none}.hero h2{font-size:clamp(28px,4.4vw,40px)}.hero p{margin:12px 0 0;font-size:16px;line-height:1.42}
+.cap{top:78px}.cap h2{font-size:clamp(17px,2.7vw,26px);line-height:1.05;hyphens:manual}.cap p{margin-top:8px;font-size:14px;line-height:1.35}
+.head{height:62px;padding:6px 10px}.head b,.head small{font-size:13px;line-height:1.15}.head .sum{font-size:clamp(15px,2.5vw,18px)}.head small{font-size:clamp(11px,1.9vw,13px)}
+.row,.row .fill,.stueck,.loch{padding:0 8px;font-size:clamp(13px,2.1vw,15px)}.row .own{left:10px;font-size:13px}.row .plus{display:none}.row .fill{justify-content:flex-end}.loch{font-size:clamp(11px,1.9vw,13px);line-height:1;white-space:normal;text-align:right}
+.lab{font-size:clamp(12px,1.75vw,14px);line-height:1;color:#fff;background:none;border-bottom:1px solid #ffffff4d}.note{bottom:0;padding:3px 10px;font-size:12px;background:#1d1613}
+.tabs .wrap{min-height:56px}
+.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding-left:16px;padding-inline:16px;gap:12px}.cards::-webkit-scrollbar{display:none}
+.card,.card.r{flex:none;top:0;margin:0;width:min(44vw,380px);height:calc(100svh - 176px);min-height:190px;aspect-ratio:auto;scroll-snap-align:start}
+.card::after{background:linear-gradient(#0e101433,#0e1014b3 45%,#0e1014e6)}.card h3{font-size:26px}.sheet{height:100%;padding:14px 18px}.sheet h4{font-size:17px;margin-bottom:4px}.sheet li{padding:5px 0;font-size:15px;line-height:1.25}.sheet .go{margin-top:6px}.sheet .x{right:4px;top:0}
+.swipe{display:block}.gw{padding-bottom:56px}
+.buy>.wrap.cols{padding-top:100px}.end>.wrap{padding-top:100px}
+.kach{grid-template-columns:repeat(4,1fr)}.kach span{padding:20px 8px 8px;font-size:14px;letter-spacing:-.01em}}
+</style>
+<style>
+/* ---------- Überarbeitung Dezember 2026 ---------- */
+/* Einstieg: ein Satz, ein Knopf */
+.macro .in::after{background:linear-gradient(#0e101459,#0e101440 30%,#0e1014b8 68%,#0e1014eb)}
+.macro .tx{align-items:flex-start;text-align:left;padding:96px clamp(16px,6vw,110px) clamp(40px,8vh,84px)}
+.macro h1{font-size:clamp(52px,min(10.4vw,21svh),184px);line-height:.88;letter-spacing:-.05em;font-weight:800;max-width:8.2em;margin:0 0 0 -.04em}
+.macro .tx p{margin:clamp(20px,3.4svh,36px) 0 clamp(22px,3.4svh,34px);font-size:clamp(18px,1.55vw,23px);line-height:1.42;max-width:31em}
+.los{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px}
+.los .btn{min-height:60px;padding:0 34px;font-size:19px;background:var(--gelb);color:var(--ink)}.los .go{min-height:48px}
+.macro .tx :focus-visible{outline-color:#fff}
+@media(hover:hover) and (pointer:fine){.los .btn:hover{background:#ffe14d}}
+@media(max-width:560px){.macro .tx{padding-bottom:84px}.macro h1{font-size:clamp(46px,min(16.4vw,12svh),84px)}.los{width:100%}.los .btn{flex:1 1 100%}}
+
+/* Formular: Pflicht zuerst, Freiwilliges eingeklappt */
+.projekt,.wunsch{margin-top:22px;padding-top:0;border-top:1px solid var(--linie)}.projekt+.wunsch{margin-top:0;border-top:0}
+.frei{border-bottom:1px solid var(--linie)}
+.frei summary{min-height:60px;font-size:17px;letter-spacing:-.005em;gap:12px}.frei summary span{margin-right:auto}.frei em{font-style:normal;font-weight:400;font-size:15px;color:var(--grau)}
+.frei summary::after{font-size:24px;width:20px;text-align:center}
+.frei .hin{padding:0 0 4px;font-size:15px;line-height:1.45;color:var(--grau);max-width:none}.frei>:last-child{margin-bottom:22px}
+.buy .post2{margin-top:0;border-top:0}
+.buy [aria-invalid]{border-color:var(--rot);box-shadow:0 0 0 1px var(--rot)}
+.buy .msg{margin:8px 0 0;color:#ad1a08;font-weight:650;grid-column:1/-1}.buy .msg:empty{min-height:0;margin:0}
+
+/* Vergleich: kürzere Strecke, Schatten hinter dem Papier */
+.stage{height:460svh}.pin .licht{z-index:0}
+@media(min-width:760px){.lab{font-size:19px}}
+
+/* Gewerke als Verzeichnis */
+.gw{background:var(--nacht);color:#fff;padding-block:clamp(88px,11vw,170px) clamp(40px,5vw,72px)}
+.gw h2{font-size:clamp(42px,6.2vw,92px);line-height:.95}
+.verz{position:relative;margin-top:clamp(32px,4.4vw,60px)}
+.vgr h3{margin:0;font-size:17px;font-weight:500;letter-spacing:0;color:#c9c6be}.vgr ul{list-style:none;margin:0;padding:0}
+.vgr+.vgr{margin-top:36px}
+.vn{display:block;width:100%;min-height:48px;padding:6px 0;border:0;background:none;color:inherit;font:750 clamp(29px,2.9vw,42px)/1.08 Archivo,Arial,sans-serif;font-stretch:112%;letter-spacing:-.035em;text-align:left;cursor:pointer;transition:color .16s}
+.open>.vn{color:var(--gelb)}
+@media(hover:hover) and (pointer:fine){.vn:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}}
+.vb{display:none;background:var(--blatt);color:var(--ink);overflow:hidden;border-radius:8px}.open>.vb{display:grid}
+.vb img{width:100%;height:100%;object-fit:cover;display:block}
+.vb>div{padding:clamp(20px,2.4vw,36px);display:flex;flex-direction:column;align-items:flex-start}
+.vs{color:var(--grau);line-height:1.4}.vb ul{align-self:stretch;margin:12px 0 24px}
+.vb li{padding:12px 0;border-bottom:1px solid var(--linie);font-size:18px;font-weight:600;line-height:1.3}
+.vb .btn{margin-top:auto;min-height:52px}
+@media(min-width:861px){
+.vgr{width:34%}.vgr+.vgr{margin-top:20px}.vn{min-height:42px;padding:3px 0;font-size:clamp(27px,2.35vw,34px)}
+.vb{position:absolute;top:0;right:0;width:61%;height:100%;grid-template-rows:minmax(0,1fr) auto}
+.vb>div{display:grid;grid-template-columns:1fr auto;gap:0 32px;align-items:center}.vb .vs{grid-row:1;font-size:19px}.vb .btn{grid-row:1;grid-column:2;margin:0}
+.vb ul{grid-column:1/-1;margin:14px 0 0;columns:2;column-gap:32px}.vb li{break-inside:avoid;font-size:17px}
+}
+@media(max-width:860px){.vn{display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid #ffffff33}.vn::after{content:"+";font-size:28px;font-weight:400;letter-spacing:0;color:var(--gelb)}.open>.vn::after{content:"–"}.open>.vn{border-color:transparent}
+.vb{margin:4px 0 20px}.vb img{aspect-ratio:16/10;height:auto}.vb .btn{width:100%}}
+@media(prefers-reduced-motion:no-preference){.open>.vb img{animation:vda .5s var(--out)}@keyframes vda{from{opacity:.2;scale:1.04}}}
+
+/* SIA direkt darunter, Checkliste als gelbe Arbeitsfläche */
+.norm{padding-block:clamp(72px,9vw,140px)}
+.tool{background:var(--gelb);color:var(--ink);padding-block:clamp(88px,10vw,150px)}
+.tool .grid{border-radius:8px;box-shadow:0 34px 60px -34px #5a4700b0}
+.tool .ck{font-size:18px}
+@media(min-width:821px){.brief{align-self:stretch}}
+
+/* Auszug auf dem Handy: Prüfpunkt über beiden Offerten, keine Trennungen mehr */
+@media(max-width:640px){
+.ausz table,.ausz thead,.ausz tbody{display:block}.ausz tr{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.ausz th:first-child{display:none}.ausz thead tr{border-bottom:2px solid var(--ink)}.ausz thead th{border:0;padding:0 0 8px;width:auto}
+.ausz tbody tr{height:auto;padding:14px 0;border-bottom:1px solid var(--linie)}.ausz tbody td{width:auto;padding:0;border:0;hyphens:manual}
+.ausz tbody td:first-child{grid-column:1/-1;margin-bottom:6px;font-size:17px}}
+
+/* Wer dahintersteht */
+.wkopf{align-items:start}.wlogo{display:block;width:88px;height:88px;margin-bottom:24px}
+
+/* Querformat Handy */
+@media(max-height:559px) and (min-width:560px) and (max-width:1000px){
+.macro .tx{display:flex;padding:72px clamp(16px,5vw,56px) 20px}.macro .tx h1{font-size:clamp(40px,17svh,72px)}.macro .tx p{margin:12px 0}.los .btn{min-height:48px;font-size:17px;padding:0 24px}}
+html:lang(fr) .macro h1{max-width:10em}@media(max-width:560px){html:lang(fr) .macro h1{font-size:clamp(38px,12.6vw,64px)}}
+</style>
+</main>
+
+<script src="lib/lenis.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,range=(v,a,b)=>clamp((v-a)/(b-a)),smooth=t=>t*t*(3-2*t);
+const fmt=n=>{const [i,d]=n.toFixed(2).split('.');return i.replace(/\B(?=(\d{3})+$)/g,'’')+(d==='00'?'':'.'+d)};
+const el=(c,t)=>{const e=document.createElement('div');e.className=c;if(t)e.textContent=t;return e};
+
+/* ---------- Beispieldaten (erfunden) ---------- */
+const MWST=.081;
+const POS=['Ausbau, Entsorgung','4 Fenster, 3-fach-Glas','Montage, Abdichtung','Fensterbänke','Verputz innen','MWST 8,1 %'];
+// own = Reihenfolge und Wortlaut in der Offerte; v = Betrag; miss = Lücke; at 5 = leere Zeile am Schluss
+const OFF=[
+ {n:'Offerte A',net:true,rows:[{own:'Entsorgung',at:3,txt:'n. Aufwand',miss:'nach Aufwand'},{own:'4 Fenster',at:0,v:4390},{own:'Einbau',at:1,v:1260},{own:'Simse',at:2,v:460},{at:5,miss:'fehlt'},{own:'MWST',at:4,txt:'exkl.',miss:'nicht dabei'}]},
+ {n:'Offerte B',rows:[{own:'Demontage, Mulde',at:0,v:560},{own:'Fenster Holz-Metall',at:1,v:4180},{own:'Montage, dicht',at:2,v:1180},{own:'Fensterbänke',at:4,v:440},{own:'Leibungen',at:3,v:740},{own:'MWST',at:5}]},
+ {n:'Offerte C',rows:[{own:'Alte Fenster',at:3,v:620},{own:'Lieferung Fenster',at:0,v:4310},{own:'Montage',at:1,v:1260},{at:5,miss:'fehlt'},{own:'Anpassungen',at:2,v:760},{own:'MWST',at:4}]}
+];
+for(const o of OFF){
+  const net=o.rows.slice(0,5).reduce((s,r)=>s+(r.v||0),0);
+  o.paper=o.net?net:net*(1+MWST);
+  o.rows.slice(0,5).forEach((r,i)=>{if(r.miss){const x=OFF.map(q=>q.rows[i].v).filter(Boolean);r.fill=x.reduce((a,b)=>a+b,0)/x.length}});
+  const full=o.rows.slice(0,5).reduce((s,r)=>s+(r.v||r.fill),0);
+  o.full=full*(1+MWST);o.tax0=net*MWST;o.tax1=full*MWST;
+  if(o.net)o.rows[5].fill=o.tax1;else o.rows[5].v=o.tax0;
+}
+const low=k=>OFF.indexOf(OFF.reduce((a,b)=>b[k]<a[k]?b:a));
+const LOW0=low('paper'),LOW1=low('full');
+
+/* ---------- Bühne ---------- */
+const board=$('#board');
+const labs=POS.map(t=>board.appendChild(el('lab',t)));
+OFF.forEach(o=>{
+  const p=o.el=board.appendChild(el('paper')),h=el('head');
+  h.innerHTML='<b></b><div class="sum num"></div><small></small>';h.firstChild.textContent=o.n;
+  o.sum=h.children[1];o.tag=h.children[2];
+  o.rows.forEach(r=>{
+    r.el=p.appendChild(el('row num'));
+    r.own&&(r.o=r.el.appendChild(el('own',r.own)));
+    r.a=r.el.appendChild(el('amt',r.txt||(r.v?fmt(r.v):'')));
+    if(r.miss){r.el.classList.add('leer');r.h=r.el.appendChild(el('loch',r.miss));const z=r.el.appendChild(el('schlitz'));r.f=z.appendChild(el('fill'));r.f.append(el('plus','ergänzt'),el('',fmt(r.fill)));r.s=r.el.appendChild(el('stueck'));if(r.o)r.s.append(r.o);r.s.append(r.a)}
+  });
+  p.append(h);
+});
+let HEAD=92;const QUER=matchMedia('(max-height:559px) and (min-width:560px) and (max-width:1000px)'),stage=$('#stage'),hero=$('#hero'),caps=$$('[data-cap]'),nav=$('#nav');
+let G={};
+function measure(){
+  const vw=document.documentElement.clientWidth,vh=$('.pin').clientHeight,q=QUER.matches,m=!q&&vw<760;k=m&&vh<640;HEAD=q?62:k?76:92;
+  const cb=q?Math.min(230,vw*.255):0,bw=q?vw-cb-48:Math.min(1160,vw-(m?20:80)),bx=q?cb+32:(vw-bw)/2,top=q?74:m?206:226,gap=q?6:m?6:14,lw=m?0:q?Math.min(150,bw*.26):bw*.25;
+  const rh=q?clamp((vh-top-HEAD-24)/6,24,52):clamp((vh-top-HEAD-40)/6,k?38:m?42:46,m?70:74),cw=(bw-lw-gap*(m?2:3))/3;
+  const fw=m?Math.min(212,vw*.54):Math.min(330,vw*.235);
+  G={vw,vh,m,q,rh,top,fw,cw,lab:m?20:0,
+    fan:m?[[vw*.02,vh*.6,-7],[vw*.46,vh*.63,7],[vw*.235,vh*.575,-1]]:[[vw*.52,vh*.2,-7],[vw*.735,vh*.21,7],[vw*.63,vh*.14,1]],
+    col:[0,1,2].map(i=>bx+lw+(m?0:gap)+i*(cw+gap))};
+  labs.forEach((l,i)=>{l.style.width=(m?bw:lw)+'px';l.style.height=(m?20:rh)+'px';l.style.transform=`translate(${bx}px,${top+HEAD+i*rh}px)`;l.style.zIndex=m?4:0;l.style.paddingLeft=m?'8px':'0'});
+  caps.forEach(c=>{if(q){c.style.left='16px';c.style.right='auto';c.style.width=cb+'px'}else if(!m){c.style.width='';c.style.left=bx+'px';c.style.right=bx+'px'}else c.removeAttribute('style')});
+  OFF.forEach((o,i)=>{o.el.style.height=HEAD+6*rh+'px';o.el.style.zIndex=[1,2,3][i];o.rows.forEach(r=>{r.el.style.height=rh+'px'})});
+  last=-1;
+}
+// Fenster des Scrollfortschritts
+const B={hero:[.04,.11],fly:[.05,.24],sort:[.17,.33],gap:[.45,.56],fill:[.64,.78]};
+const CAP=[[.12,.17,.42,.45],[.45,.49,.6,.63],[.63,.67,2,3]];
+let last=-1,best=-1;
+function render(p){
+  const ho=range(p,...B.hero);hero.style.opacity=1-ho;hero.style.visibility=ho>=1?'hidden':'';hero.style.translate=`0 ${-ho*50}px`;
+  caps.forEach((c,i)=>{const [a,b,d,e]=CAP[i];c.style.opacity=range(p,a,b)*(1-range(p,d,e))});
+  const sort=smooth(range(p,...B.sort)),fill=smooth(range(p,...B.fill));
+  labs.forEach((l,i)=>l.style.opacity=range(p,.32+i*.008,.36+i*.008));
+  OFF.forEach((o,i)=>{
+    const t=smooth(range(p,B.fly[0]+i*.012,B.fly[1]-.03+i*.012)),[fx,fy,fr]=G.fan[i],w=lerp(G.fw,G.cw,t);
+    o.el.style.width=w+'px';
+    o.el.style.transform=`translate(${lerp(fx,G.col[i],t)}px,${lerp(fy,G.top,t)}px) rotate(${fr*(1-t)}deg)`;
+    o.el.classList.toggle('offen',p>.36);
+    o.sum.textContent=fmt(fill>=1?o.full:fill<=0?o.paper:Math.round(lerp(o.paper,o.full,fill)));
+    o.rows.forEach((r,j)=>{
+      const g=range(p,B.gap[0]+j*.009,B.gap[0]+.055+j*.009),f=range(p,B.fill[0]+j*.012,B.fill[0]+.05+j*.012);
+      r.el.style.transform=`translateY(${HEAD+lerp(r.at??j,j,sort)*G.rh}px)`;
+      if(r.o)r.o.style.opacity=1-range(p,.14,.22);
+      r.a.style.paddingTop=G.m?G.lab*sort+'px':0;
+      if(r.h){r.s.style.transform=`translate(${g*g*-10}px,${g*g*G.rh*1.9}px) rotate(${g*(j%2?7:-6)}deg)`;r.s.style.opacity=1-range(g,.35,1);r.el.style.zIndex=g>0&&g<1?5:'';r.f.style.transform=`translateX(${(1-f)*102}%)`;r.h.style.top=r.f.parentNode.style.top=(G.m?G.lab:0)+'px'}
+      if(j===5&&!o.net)r.a.textContent=fmt(lerp(o.tax0,o.tax1,fill));
+    });
+  });
+  const w=p<.74?LOW0:LOW1;
+  if(w!==best){best=w;OFF.forEach((o,i)=>{o.el.classList.toggle('best',i===w)})}
+  const late=p>=.74;
+  OFF.forEach((o,i)=>{const t=i===w?(G.cw<200?'tiefster Preis':late?'tiefster vergleichbarer Preis':'tiefster Preis auf dem Papier'):late||!o.net?'inkl. MWST':'exkl. MWST';if(o.tag.textContent!==t)o.tag.textContent=t});
+}
+measure();addEventListener('resize',measure);
+// Beim Drehen des Handys an der gleichen Stelle bleiben
+{let ort=null,b=innerWidth,z=0;const S=[...document.querySelectorAll('main>section')];
+const merke=()=>{if(innerWidth!==b)return;const s=S.find(e=>{const r=e.getBoundingClientRect();return r.top<=72&&r.bottom>72});ort=s&&scrollY>8?[s,(72-s.getBoundingClientRect().top)/s.offsetHeight]:null};
+addEventListener('scroll',merke,{passive:true});
+addEventListener('resize',()=>{if(innerWidth===b)return;const o=ort;clearTimeout(z);z=setTimeout(()=>{b=innerWidth;if(!o){return}lenis?.resize();const y=Math.round(o[0].getBoundingClientRect().top+scrollY+o[1]*o[0].offsetHeight-72);lenis?lenis.scrollTo(y,{immediate:true,force:true}):scrollTo({top:y,behavior:'instant'})},160)})}
+
+/* ---------- Gewerke ---------- */
+const GW=[
+ {id:'dach',n:'Steildach',s:'Gerüst, Unterdach, Dämmung, Eindeckung',g:'Gebäudehülle',c:['Gerüst und Absturzsicherung','Abbruch und Entsorgung','Unterdach und Dämmung mit Dicke','Eindeckung mit Produkt','Spenglerarbeiten und Anschlüsse']},
+ {id:'flachdach',n:'Flachdach',s:'Abdichtung, Dämmung, Gefälle, Abläufe',g:'Gebäudehülle',c:['Rückbau und Entsorgung','Dämmung mit Dicke und U-Wert','Abdichtung mit System und Lagen','Gefälle, Abläufe und Notüberlauf','Anschlüsse an Dachrand und Türen']},
+ {id:'fassade',n:'Fassade',s:'Dämmung, Putz, Leibungen, Sockel',g:'Gebäudehülle',c:['Gerüst','Dämmung mit Material und Dicke','Putzaufbau mit allen Schichten','Leibungen und Simse','Sockel und Anschlüsse']},
+ {id:'fenster',n:'Fenster',s:'Rahmen, Glas, Montage, Storen',g:'Gebäudehülle',c:['Demontage und Entsorgung','U-Wert des ganzen Fensters','Montageart und Abdichtung','Simse und Storen','Anpassungen an den Leibungen']},
+ {id:'abdichtung',n:'Abdichtung',s:'Keller, Balkon und Terrasse',g:'Gebäudehülle',c:['Ursache der Feuchtigkeit','Abdichtungssystem und Fläche','Vorbereitung des Untergrunds','Gefälle und Anschlüsse','Aushub und Sickerleitung']},
+ {id:'heizung',n:'Heizung',s:'Wärmepumpe, Boiler, Leitungen',g:'Haustechnik',c:['Demontage der alten Anlage','Leistung in kW mit Berechnung','Warmwasser','Elektroanschluss','Inbetriebnahme und Einregulierung']},
+ {id:'solar',n:'Solar',s:'Aufdach- und Indachanlagen',g:'Haustechnik',c:['Leistung in kWp','Module und Wechselrichter mit Typ','Befestigung und Dachanschluss','Elektroanschluss und Zähler','Anmeldung und Abnahme']},
+ {id:'elektro',n:'Elektriker',s:'Sicherungskasten, Leitungen, Steckdosen',g:'Haustechnik',c:['Installationsbewilligung','Anzahl Anschlüsse und Apparate','Schlitze und Zuputzen','Fehlerstromschutz','Sicherheitsnachweis']},
+ {id:'sanitaer',n:'Sanitär',s:'Leitungen, Apparate, Druckprüfung',g:'Haustechnik',c:['Demontage und Entsorgung','Leitungen mit Material und Länge','Apparate mit Marke und Modell','Wände öffnen und schliessen','Druckprüfung mit Protokoll']},
+ {id:'bad',n:'Bad',s:'Abdichtung, Platten, Apparate',g:'Innenausbau',c:['Demontage und Entsorgung','Abdichtung unter den Platten','Apparate mit Marke und Modell','Platten mit Fläche und Format','Elektro- und Malerarbeiten']},
+ {id:'kueche',n:'Küche',s:'Geräte, Fronten, Anschlüsse',g:'Innenausbau',c:['Demontage und Entsorgung','Geräte mit Marke, Typ und Preis','Material von Fronten und Abdeckung','Sanitär- und Elektroanschlüsse','Rückwand und Anpassungen']},
+ {id:'gipser',n:'Gipser',s:'Putz, Leichtbauwände, Qualitätsstufe',g:'Innenausbau',c:['Qualitätsstufe Q1 bis Q4','Vorbereitung des Untergrunds','Flächen für Wände und Decken','Leibungen, Kanten und Anschlüsse','Aufbau der Leichtbauwände']},
+ {id:'maler',n:'Maler',s:'Wände, Decken, Türen, Fassade',g:'Innenausbau',c:['Vorbereitung des Untergrunds','Farbe mit Produkt und Fläche','Anzahl Anstriche','Türen, Fenster und Holzwerk','Abdecken und Gerüst']},
+ {id:'boden',n:'Boden',s:'Platten, Parkett, Untergrund',g:'Innenausbau',c:['Belag mit Format und Materialpreis','Alter Belag mit Entsorgung','Untergrund ausgleichen','Feuchtemessung vor dem Verlegen','Fugen, Sockel und Abschlüsse']}];
+const mac=$('#macro'),shade=$('#shade'),fang=$('#fang'),zettel=$('.zettel'),fpreis=$('#fpreis'),fsagt=$('#fsagt'),fpost=$$('.fang .post'),mtx=$('#mtx');let lq=-1;
+const breit=matchMedia('(min-width:861px)'),cards=[];
+['Gebäudehülle','Haustechnik','Innenausbau'].forEach(gr=>{
+  const d=document.createElement('div'),t=document.createElement('h3'),u=document.createElement('ul');d.className='vgr';t.textContent=gr;d.append(t,u);$('#cards').append(d);
+  GW.forEach((g,k)=>{if(g.g!==gr)return;const c=document.createElement('li');
+    c.innerHTML=`<button class="vn" type="button" aria-expanded="false" aria-controls="sh${k}">${g.n}</button><div class="vb" id="sh${k}"><img src="img/${g.id}-foto.jpg${g.id==='gipser'?'?v=2':''}" alt="" width="800" height="992" loading="lazy" decoding="async"><div><p class="vs">${g.s}</p><ul>${g.c.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn pick" type="button" aria-label="${g.n}: Offerten prüfen">Offerten prüfen</button></div></div>`;
+    const b=c.firstChild;c.zeig=o=>{cards.forEach(q=>{const an=q===c&&o;q.classList.toggle('open',an);q.firstChild.setAttribute('aria-expanded',an)});lenis?.resize()};
+    b.onclick=()=>{const vor=b.getBoundingClientRect().top;c.zeig(breit.matches||!c.classList.contains('open'));const v=b.getBoundingClientRect().top-vor;if(Math.abs(v)>1){lenis?lenis.scrollTo(scrollY+v,{immediate:true,force:true}):scrollBy(0,v)}};
+    c.querySelector('.pick').onclick=()=>{$('#gewerk').value=g.n;fragenZeigen();glide($('#pruefen'))};
+    cards[k]=c;u.append(c)})});
+const FZ=(()=>{const a=OFF[0],p=a.rows[4].fill,q=a.rows[0].fill;return [a.paper,a.paper+p,a.paper+p+q,a.full]})();
+function fangZeichnen(H){
+  const r=fang.getBoundingClientRect();if(r.bottom<0||r.top>H)return;
+  const weg=r.height-H,q=reduced||weg<80?1:clamp(-r.top/(weg*.82));
+  let v=FZ[0];[[.1,.3],[.36,.56],[.62,.82]].forEach(([a,b],i)=>{v+=(FZ[i+1]-FZ[i])*smooth(range(q,a,b));fpost[i].classList.toggle('da',q>a+.02)});
+  const t=fmt(Math.round(v));if(fpreis.textContent!==t)fpreis.textContent=t;
+  const zu=v>OFF[1].paper,x=q<.1?'die günstigste':zu?'jetzt die teuerste':'es kommt dazu';zettel.classList.toggle('zu',zu);if(fsagt.textContent!==x)fsagt.textContent=x}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- Film im Einstieg ----------
+   Je Einstellung zwei gerechnete Bilder (Sonne, Schatten). Kamerafahrt und Fensterschatten
+   rechnet der Browser: Bildpunkt -> Papierebene -> Bild. */
+const film=(()=>{
+  const cv=$('#film'),gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'});if(!gl)return null;
+  const CAM={"plan-l":[[-3.3,-3.1,1.75],[-1.5,0.42,0.0],34],"offerte-l":[[3.75,-2.95,1.75],[4.25,-0.18,0.08],36],"ganz-l":[[0.0,-7.4,6.3],[1.0,-0.9,0],34],"plan-p":[[-2.9,-3.3,2.7],[-1.75,0.3,0.0],30],"offerte-p":[[4.0,-3.0,2.6],[4.5,-0.35,0.08],30],"ganz-p":[[1.0,-6.6,9.6],[1.9,-0.85,0],25]},QX=[-0.57767, -0.81627, 0.0],QY=[0.34396, -0.24342, 0.90688],LEN=6.6,FADE=.9;
+  const SH=[['plan',-1.15,.3],['offerte',.35,.42],['ganz',-.75,.34]];
+  const vs=`#version 300 es
+in vec2 p;out vec2 n;void main(){n=p;gl_Position=vec4(p,0,1);}`;
+  const fs=`#version 300 es
+precision highp float;in vec2 n;out vec4 o;uniform sampler2D L0,D0,L1,D1;uniform mat3 A0,B0,A1,B1;uniform vec3 qx,qy;uniform float s0,s1,mx,blur;
+float bar(float x,float per,float h){x=abs(mod(x+per*.5,per)-per*.5);return smoothstep(h-.17,h+.17,x);}
+vec3 shot(sampler2D L,sampler2D D,mat3 A,mat3 B,float s){vec3 w=A*vec3(n,1);vec2 P=w.xy/w.z;vec3 h=B*vec3(n,1);vec2 u=h.xy/h.z*.5+.5;
+ float X=dot(qx.xy,P)-s,Y=dot(qy.xy,P)-s*.35;float m=bar(X,4.6,.55)*bar(Y,5.2,.27);
+ vec3 a=vec3(0),b=vec3(0);if(blur<.01){a=texture(L,u).rgb;b=texture(D,u).rgb;}else{float r=blur*.012;for(int i=0;i<8;i++){float k=float(i)*.785;vec2 e=vec2(cos(k),sin(k)*1.6)*r*(i%2==0?1.:.55);a+=texture(L,u+e,blur*3.2).rgb;b+=texture(D,u+e,blur*3.2).rgb;}a/=8.;b/=8.;}
+ return mix(b,a,m);}
+void main(){vec3 c=shot(L0,D0,A0,B0,s0);if(mx>0.)c=mix(c,shot(L1,D1,A1,B1,s1),mx);o=vec4(c,1);}`;
+  const sh=(t,x)=>{const q=gl.createShader(t);gl.shaderSource(q,x);gl.compileShader(q);return q},pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(pr,0,'p');gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(pr));return null}
+  gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  const U=k=>gl.getUniformLocation(pr,k),u={};['A0','B0','A1','B1','s0','s1','mx','blur'].forEach(k=>u[k]=U(k));['L0','D0','L1','D1'].forEach((k,i)=>gl.uniform1i(U(k),i));gl.uniform3fv(U('qx'),QX);gl.uniform3fv(U('qy'),QY);
+  const sub=(a,b)=>a.map((x,i)=>x-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nz=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)};
+  const basis=(c,p)=>{const f=nz(sub(p,c)),r=nz(cross(f,[0,0,1]));return {f,r,u:cross(r,f)}};
+  // Bildpunkt (-1..1) auf die Papierebene, Matrix spaltenweise
+  const toPlane=(c,b,tx,ty)=>[b.r.map(x=>x*tx),b.u.map(x=>x*ty),b.f].flatMap(d=>[c[0]*d[2]-c[2]*d[0],c[1]*d[2]-c[2]*d[1],d[2]]);
+  const inv=m=>{const [a,b,c,d,e,f,g,h,i]=m,A=e*i-f*h,B=f*g-d*i,C=d*h-e*g,D=a*A+b*B+c*C;return [A,c*h-b*i,b*f-c*e,B,a*i-c*g,c*d-a*f,C,b*g-a*h,a*e-b*d].map(x=>x/D)};
+  const mul=(a,b)=>{const o=[];for(let c=0;c<3;c++)for(let r=0;r<3;r++)o.push(a[r]*b[c*3]+a[r+3]*b[c*3+1]+a[r+6]*b[c*3+2]);return o};
+  const tex={};const load=(n,o)=>tex[n+o]??=(()=>{const T={ok:0,L:null,D:null};['hell','schatten'].forEach((k,i)=>{const im=new Image;im.decoding='async';im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB8,gl.RGB,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);for(const [a,b] of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);T[i?'D':'L']=t;T.ok++};im.src=`film/${n}-${o}-${k}.jpg?v=2`});return T})();
+  const setShot=(k,i,x,o,asp)=>{const [n,g,sp]=SH[i],[c,p,lens]=CAM[n+'-'+o],T=tex[n+o],e=x*2-1,D=Math.hypot(...sub(p,c)),b0=basis(c,p);
+    const w=18/lens,S=o==='l'?[w,w*9/16]:[w/1.15*9/16,w/1.15],Q=S[0]/S[1],m=.84,V=asp>Q?[S[0]*m,S[0]*m/asp]:[S[1]*m*asp,S[1]*m];
+    const c2=c.map((v,j)=>v+D*(b0.r[j]*e*.05+b0.f[j]*(e*.045+.01))),p2=p.map((v,j)=>v+D*b0.r[j]*e*.012),A=toPlane(c2,basis(c2,p2),...V);
+    gl.uniformMatrix3fv(u['A'+k],false,A);gl.uniformMatrix3fv(u['B'+k],false,mul(inv(toPlane(c,b0,...S)),A));gl.uniform1f(u['s'+k],g+sp*x*LEN*.55);
+    [T.L,T.D].forEach((t,j)=>{gl.activeTexture(gl.TEXTURE0+k*2+j);gl.bindTexture(gl.TEXTURE_2D,t)})};
+  let T=reduced?LEN*.5:0,lt=0,W=0,H=0,O='',on=!reduced,lb=-1,dirty=true;const halt=$('#halt');
+  halt.onclick=()=>{on=!on;halt.setAttribute('aria-pressed',!on);halt.setAttribute('aria-label',on?'Film anhalten':'Film abspielen')};if(reduced){halt.setAttribute('aria-pressed',true);halt.setAttribute('aria-label','Film abspielen')}
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(w!==W||h!==H){W=cv.width=w;H=cv.height=h;gl.viewport(0,0,w,h);dirty=true;const o=w/h<.9?'p':'l';if(o!==O){O=o;(cv.classList.contains('an')?SH.map(x=>x[0]):['plan']).forEach(n=>load(n,o))}}};
+  cv.addEventListener('webglcontextlost',()=>{cv.classList.remove('an');halt.hidden=true;on=false;W=-1});
+  const draw=(t,b)=>{if(W<0)return;const dt=Math.min(.05,(t-lt)/1000||0);lt=t;size();if(tex['plan'+O].ok<2)return;
+    if(!cv.classList.contains('an')){cv.classList.add('an');halt.hidden=false;dirty=true;SH.forEach(x=>load(x[0],O))}
+    if(on)T+=dt;else if(b===lb&&!dirty)return;lb=b;dirty=false;
+    let i=Math.floor(T/LEN)%3,x=T%LEN;const j=(i+1)%3;
+    if(tex[SH[i][0]+O].ok<2){i=0}const go=x>LEN-FADE&&tex[SH[j][0]+O].ok===2,f=go?(x-LEN+FADE)/FADE:0,full=LEN+FADE;
+    setShot(0,i,(x+FADE)/full,O,W/H);if(go)setShot(1,j,(x-LEN+FADE)/full,O,W/H);gl.uniform1f(u.mx,f*f*(3-2*f));gl.uniform1f(u.blur,b);gl.drawArrays(gl.TRIANGLES,0,3)};
+  draw.at=(t)=>{T=t;on=false;dirty=true};return draw})();
+
+/* ---------- eine Schleife ---------- */
+let lenis=null;lenis=!reduced&&window.Lenis?new Lenis({lerp:.09,wheelMultiplier:.9}):null;
+cards[0].zeig(true);const licht=$$('.licht i');let ly=-1;
+const loop=t=>{
+  lenis?.raf(t);
+  if(!reduced&&scrollY!==ly){ly=scrollY;const q=ly/Math.max(1,document.documentElement.scrollHeight-innerHeight);licht.forEach(e=>e.style.transform=`translate3d(${lerp(-26,26,q)}vmax,${lerp(9,-9,q)}vmax,0)`)}
+  const r=stage.getBoundingClientRect();
+  const H=innerHeight,m=mac.getBoundingClientRect();
+  const y=r.top<=64&&r.bottom>=64;
+  nav.classList.toggle('y',y);nav.classList.toggle('solid',!y&&m.top<-H*.5);
+  if(m.bottom>0){const q=clamp(-m.top/(H*.8));if(q!==lq){lq=q;shade.style.opacity=smooth(q)*.74}
+    film?.(t,smooth(q))}
+  fangZeichnen(H);
+  const p=clamp(-r.top/Math.max(1,r.height-G.vh));
+  if(Math.abs(p-last)>.00005){last=p;render(p)}
+  requestAnimationFrame(loop);
+};
+requestAnimationFrame(loop);
+const glide=(t,now)=>{if(lenis)lenis.scrollTo(t.id==='top'?0:t,{offset:t.id==='bericht'||t.id==='preise'?-84:t.id==='gewerke'||t.id==='stage'?-63:0,...(now?{immediate:true}:{duration:1.4})});else t.scrollIntoView()};
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();if(menu.open){menu.close();lenis?.start()}glide(t)}));
+/* ---------- Menü ---------- */
+const menu=$('#menu');$('#auf').onclick=()=>{menu.showModal();lenis?.stop()};$('#zu').onclick=()=>menu.close();menu.addEventListener('close',()=>lenis?.start());menu.addEventListener('click',e=>{if(e.target===menu)menu.close()});
+['dach','bad','heizung','solar'].forEach(id=>{const k=GW.findIndex(g=>g.id===id),b=document.createElement('button');b.type='button';b.innerHTML=`<img src="img/${id}-foto.jpg" alt="" loading="lazy" decoding="async"><span>${GW[k].n}</span>`;b.onclick=()=>{menu.close();lenis?.start();cards[k].zeig(true);setTimeout(()=>lenis?lenis.scrollTo(cards[k],{offset:-150,duration:1.4}):cards[k].scrollIntoView({block:'center'}),220)};$('#kach').append(b)});
+
+/* ---------- Einblenden ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('[data-reveal]').forEach(e=>io.observe(e));
+
+/* ---------- Checkliste ---------- */
+const Q=[
+ ['Leistungen einzeln, mit Menge und Einheit','Bitte führen Sie die Leistungen einzeln mit Menge und Einheit auf.',1],
+ ['Preisart: pauschal, global, Einheitspreis oder Regie','Welche Preisart gilt: Pauschal-, Global-, Einheitspreis oder Regie?'],
+ ['Endpreis inklusive MWST','Wie hoch ist der Endpreis inklusive MWST?',1],
+ ['Gerüst und Baustelleneinrichtung','Sind Gerüst und Baustelleneinrichtung im Preis enthalten?'],
+ ['Abbruch und Entsorgung','Sind Abbruch und Entsorgung im Preis enthalten?',1],
+ ['Ansätze für Regiearbeiten','Welche Ansätze gelten für Regiearbeiten?'],
+ ['SIA 118 als Vertragsbestandteil','Können wir die Norm SIA 118 als Bestandteil des Werkvertrags vereinbaren?'],
+ ['Beginn und Ende der Arbeiten','Wann beginnen die Arbeiten und wann sind sie abgeschlossen?',1],
+ ['Gültigkeit der Offerte','Bis wann ist Ihre Offerte gültig?']];
+const box=$('#checks');
+Q.forEach(([t,,on],i)=>{const l=document.createElement('label'),c=document.createElement('input');l.className='ck';c.type='checkbox';c.id='q'+i;l.append(c,t);box.append(l)});
+const upd=()=>{
+  const open=Q.filter((q,i)=>!$('#q'+i).checked),ok=Q.length-open.length;
+  $('#score').textContent=`${ok} von ${Q.length}`;
+  $('#verdict').textContent=open.length?'Punkten sind geklärt. Nach dem Rest fragen Sie mit dieser Nachricht.':'Punkten sind geklärt. Damit können Sie diese Offerte mit anderen vergleichen.';
+  $('#mail').textContent='Guten Tag\n\nVielen Dank für Ihre Offerte. '+(open.length?`Damit ich sie mit anderen vergleichen kann, ${open.length>1?'fehlen mir noch diese Angaben':'fehlt mir noch diese Angabe'}:\n\n${open.map(q=>'– '+q[1]).join('\n')}\n\nKönnen Sie mir die Offerte entsprechend ergänzen?`:'Ich habe alle Angaben, die ich brauche, und melde mich nach dem Vergleich bei Ihnen.')+'\n\nFreundliche Grüsse';
+  $('#copied').textContent='';
+};
+box.addEventListener('change',upd);upd();
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#mail').textContent);$('#copied').textContent='Kopiert. Jetzt ins E-Mail einfügen.'}catch{$('#mailauf').open=true;getSelection().selectAllChildren($('#mail'));$('#copied').textContent='Kopieren wurde blockiert. Der Text ist markiert.'}});
+
+/* ---------- Offerten hochladen: Dateien bleiben im Browser ---------- */
+const MAX=5,fin=$('#files'),ord=$('#order');let list=[];
+GW.map(g=>g.n).forEach(n=>$('#gewerk').add(new Option(n)));
+const say=t=>$('#omsg').textContent=t;
+const slots=()=>{const w=$('#slots');w.textContent='';for(let i=0;i<Math.min(MAX,list.length+1);i++){const f=list[i],b=document.createElement('button'),n=document.createElement('b'),t=document.createElement('span'),k=document.createElement('small');b.type='button';b.className='slot'+(f?' full':'');n.textContent='ABCDE'[i];t.textContent=f?f.name:i?'Offerte hinzufügen':'Erste Offerte wählen';if(!f){k.textContent=i<2?'PDF oder Foto, mindestens 2':`PDF oder Foto, noch ${MAX-i} möglich`;t.append(k)}b.append(n,t,document.createElement('i'));b.setAttribute('aria-label',f?`Offerte ${'ABCDE'[i]}: ${f.name}, entfernen`:`Offerte ${'ABCDE'[i]} hinzufügen`);b.onclick=()=>{if(f){list.splice(i,1);say('Offerte entfernt.');slots()}else fin.click()};w.append(b)}
+  $('#oline').textContent=list.length?`${list.length} ${list.length===1?'Offerte':'Offerten'}, 1 Vergleich`:'1 Vergleich'};
+const add=fs=>{const ok=[...fs].filter(f=>/pdf$|^image\//.test(f.type)),room=MAX-list.length;list.push(...ok.slice(0,room));say(ok.length>room?'Mehr als 5 Offerten sind pro Vergleich nicht möglich.':ok.length<fs.length?'Nur PDF und Fotos sind möglich.':'');slots()};
+fin.addEventListener('change',()=>{add(fin.files);fin.value=''});
+ord.addEventListener('dragover',e=>{e.preventDefault();ord.classList.add('drag')});ord.addEventListener('dragleave',()=>ord.classList.remove('drag'));
+ord.addEventListener('drop',e=>{e.preventDefault();ord.classList.remove('drag');add(e.dataTransfer.files)});
+/* ---------- Vorhaben: Beschreibung und Bilder vom Ort ---------- */
+const FMAX=4,fotoIn=$('#fotos'),wt=$('#wunsch');let fotos=[];
+const zaehl=()=>$('#wzahl').textContent=`${wt.value.length} von 1500 Zeichen`;wt.addEventListener('input',zaehl);
+const fotoZeigen=()=>{const w=$('#fotoliste');w.textContent='';for(let i=0;i<FMAX;i++){const f=fotos[i],b=document.createElement('button');b.type='button';b.className='foto'+(f?' voll':'');b.disabled=!f&&i>fotos.length;
+  if(f){const im=document.createElement('img'),x=document.createElement('i');im.src='data:image/jpeg;base64,'+f.d;im.alt='';x.textContent='×';b.append(im,x);b.setAttribute('aria-label',`Bild ${i+1}: ${f.name}, entfernen`);b.onclick=()=>{fotos.splice(i,1);say('Bild entfernt.');fotoZeigen()}}
+  else{b.textContent=i===fotos.length?'Bild hinzu\u00adfügen':'';b.setAttribute('aria-label',`Bild ${i+1} hinzufügen`);b.onclick=()=>fotoIn.click()}w.append(b)}};
+// Neu gezeichnet als JPEG: kleiner und ohne Standortdaten
+const fotoDazu=async fs=>{let m='';for(const f of fs){if(fotos.length>=FMAX){m=m||'Höchstens 4 Bilder sind möglich.';break}try{const d=await bild(f,1600);if(fotos.length<FMAX)fotos.push({name:f.name,d})}catch{m=`«${f.name}» lässt sich nicht lesen. Speichern Sie das Bild als JPG und laden Sie es nochmals hoch.`}}say(m);fotoZeigen()};
+fotoIn.addEventListener('change',()=>{const fs=[...fotoIn.files];fotoIn.value='';fotoDazu(fs)});
+$('.wunsch').addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();ord.classList.remove('drag');fotoDazu(e.dataTransfer.files)});
+const rep=$('#bericht'),runB=$('#run'),demoB=$('#demo'),PDFV='./lib/';
+let busy=false,STAT={offen:false,versand:false};const BER=()=>import('./lib/bericht.js?v=7');
+const bild=async(f,max=2000)=>{const b=await createImageBitmap(f),k=Math.min(1,max/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);b.close();return c.toDataURL('image/jpeg',.82).split(',')[1]};
+const sende=async(pfad,x,name)=>{let r;try{r=await fetch(pfad+location.search,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({einwilligung:true,...x})})}catch{throw{code:'netz'}}const a=await r.json().catch(()=>({}));if(!r.ok||!a.punkte)throw{code:a.code||'ki',name};const{siegel,...antw}=a;return{r:antw,s:siegel}};
+let FRAGEN={};const angaben=()=>Object.fromEntries([...document.querySelectorAll('#pfragen select')].filter(s=>s.value!=='').map(s=>[s.dataset.k,+s.value]));
+function fragenZeigen(){const g=$('#gewerk').value,L=[...(FRAGEN[g]||[]),...(['Steildach','Fassade','Fenster','Heizung','Solar','Flachdach','Abdichtung'].includes(g)?FRAGEN.Foerder||[]:[])];$('#projekt').hidden=!L.length;$('#pfragen').replaceChildren(...L.map(f=>{const l=node('label','',f.f),s=node('select');s.dataset.k=f.k;s.add(new Option('Weiss nicht',''));f.a.forEach((a,i)=>s.add(new Option(a.t,i)));l.append(s);return l}));lenis?.resize()}
+const frage=async(d,scan,g,bj,plz,V,projekt)=>sende('/api/pruefen',{gewerk:g,plz,bj,projekt,optimierung:true,text:scan?'':d.text.slice(0,48000),bilder:await Promise.all(d.images.map(f=>bild(f))),...(V&&{wunsch:V.r.punkte.map(w=>({id:w.id,p:w.p})),lage:V.r.lage})},d.name);
+const node=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const chf=n=>'CHF '+fmt(Math.round(n*100)/100);
+const clean=t=>t.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'[E-Mail]').replace(/(?:\+41|0041|\b0)\s?\d{2}[\s/]?\d{3}[\s.]?\d{2}[\s.]?\d{2}\b/g,'[Telefon]');
+let pdfjs;const loadPdf=()=>pdfjs??=(async()=>{globalThis.pdfjsWorker=await import(PDFV+'pdf.worker.min.js');return import(PDFV+'pdf.min.js')})().catch(e=>{pdfjs=null;throw e});
+// Text je Zeile aus dem PDF, bei Scans Seitenbilder
+async function readFile(f){
+  if(f.text0!=null)return {name:f.name,text:f.text0,images:[],seiten:[f.text0]};
+  if(f.type.startsWith('image/'))return {name:f.name,text:'',images:[f],seiten:[]};
+  const lib=await loadPdf(),doc=await lib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;let text='',teil=doc.numPages>40;const images=[],seiten=[];
+  for(let p=1;p<=Math.min(doc.numPages,40);p++){
+    const pg=await doc.getPage(p),c=await pg.getTextContent(),rows=new Map;
+    for(const i of c.items){if(!i.str?.trim())continue;const y=Math.round(i.transform[5]/3);let k=[y,y-1,y+1].find(v=>rows.has(v))??y;(rows.get(k)??rows.set(k,[]).get(k)).push([i.transform[4],i.str])}
+    const t=[...rows].sort((a,b)=>b[0]-a[0]).map(r=>r[1].sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('  ')).join('\n');text+=t+'\n';seiten.push(t);
+    if(t.length<40&&images.length>=4)teil=true;else if(t.length<40){const v=pg.getViewport({scale:1.8}),cv=document.createElement('canvas');cv.width=v.width;cv.height=v.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:v}).promise;images.push(await new Promise(r=>cv.toBlob(r,'image/jpeg',.85)))}
+  }
+  return {name:f.name,text:text.trim(),images,seiten,teil:teil||text.trim().length>48000};
+}
+const knopf=(c,t,f)=>{const b=node('button',c,t);b.type='button';b.onclick=()=>f(b);return b};
+const pdfKnopf=(M,B)=>knopf('btn','PDF-Bericht herunterladen',async b=>{b.disabled=true;b.textContent='PDF wird erstellt';try{await M.speichern(B);b.textContent='PDF-Bericht herunterladen'}catch{b.textContent='Hat nicht geklappt, nochmals versuchen'}b.disabled=false});
+const neuerV=()=>knopf('go','Neuer Vergleich',()=>{list=[];slots();fotos=[];fotoZeigen();wt.value='';zaehl();rep.hidden=true;glide($('#pruefen'))});
+// Prüfung fertig: Der Server erstellt den Bericht und verschickt ihn, bei unsicheren Stellen erst nach der Kontrolle
+async function abschluss(docs,ant,V,g,plz,bj,mail,projekt){
+  const offerten=await Promise.all(docs.map(async(d,i)=>({name:d.name,teil:!!d.teil,seiten:d.seiten,bilder:await Promise.all(d.images.slice(0,4).map(f=>bild(f,1500))),antwort:ant[i]})));
+  let r=null,a={};try{r=await fetch('/api/abschluss'+location.search,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({einwilligung:true,mail,gewerk:g,plz,bj,projekt,offerten,...(V&&{V:{r:V.r,s:V.s}})})});a=await r.json()}catch{}
+  if(!r?.ok)throw{code:a.code==='limit'?'limit_mail':a.code||'netz'};return a}
+function fertigZeigen(a,mail){
+  const w=node('div','fertig'),t=node('div'),da=a.weg==='mail';
+  t.append(node('h3','',da?'Ihr Bericht ist unterwegs':'Ihr Bericht wird kontrolliert'),node('p','',da?`Wir haben ihn als PDF an ${mail} geschickt. Schauen Sie auch im Spam-Ordner nach.`:`Unsere Software war bei ${a.n===1?'einer Stelle':a.n+' Stellen'} unsicher. Imhof Solutions hat automatisch eine Meldung erhalten. Wir vergleichen diese Stellen mit Ihren Offerten und korrigieren den Bericht. Danach kommt er als PDF an ${mail}. Eine Bestätigung ist unterwegs an diese Adresse.`),node('p','fine','Berichtnummer '+a.nr),Object.assign(neuerV(),{className:'btn'}));w.append(t);rep.textContent='';rep.append(w)}
+async function muster(){
+  if(busy)return;try{const[M,B]=await Promise.all([BER(),fetch('muster.json').then(r=>r.json())]),l=node('a','btn','PDF öffnen');l.href='Allesdrin-Musterbericht.pdf?v=4';l.target='_blank';l.rel='noopener';rep.hidden=false;M.zeige(rep,B,[l,knopf('go','Eigene Offerten prüfen',()=>{rep.hidden=true;glide($('#pruefen'))})]);lenis?.resize();rep.focus({preventScroll:true});glide(rep)}catch{say('Der Musterbericht konnte nicht geladen werden.')}
+}
+const step=(t,p)=>{rep.querySelector('.stp').textContent=t;rep.querySelector('i').style.transform=`scaleX(${p})`};
+async function check(){
+  if(busy)return;const wunsch=wt.value.trim(),bilder=fotos.map(f=>f.d),g=$('#gewerk').value,plz=$('#plz').value,bj=$('#bj').value,mail=$('#kmail').value.trim(),PR=angaben();busy=true;runB.disabled=demoB.disabled=true;say('');
+  rep.hidden=false;rep.textContent='';const st=node('p','stp','');st.setAttribute('role','status');const br=node('div','bar2');br.append(node('i'));rep.append(node('h3','','Offerten werden geprüft'),st,br);lenis?.resize();glide(rep);
+  try{
+    step('Offerten werden vorbereitet.',.04);
+    const docs=[];
+    for(let i=0;i<list.length;i++){step(`Offerte ${i+1} von ${list.length} wird gelesen.`,.06+.14*i/list.length);let d;try{d=await readFile(list[i])}catch{throw{code:'read',name:list[i].name}}if(!d.text&&!d.images.length)throw{code:'read',name:d.name};docs.push(d)}
+    
+    let n=0;const one=async d=>{const scan=d.text.length<80;if(scan)d.text='';const a=await frage(d,scan,g,bj,plz,V,PR);n++;step(`${n} von ${docs.length} Offerten geprüft.`,.2+.78*n/docs.length);return a};
+    let V=null;if(wunsch||bilder.length){step(bilder.length?'Unsere Software liest Ihre Beschreibung und Ihre Bilder.':'Unsere Software liest Ihre Beschreibung.',.21);V=await sende('/api/wunsch',{gewerk:g,plz,bj,wunsch,bilder},'Ihre Bilder')}
+    step('Unsere Software prüft die erste Offerte. Sie liest jede Offerte zweimal. Das kann zwei Minuten dauern.',.24);
+    const ant=[await one(docs[0])];ant.push(...await Promise.all(docs.slice(1).map(one)));
+    if(STAT.versand){step('Der Bericht wird erstellt und verschickt.',1);fertigZeigen(await abschluss(docs,ant,V,g,plz,bj,mail,PR),mail)}
+    else{ // nur mit Testlink, solange der E-Mail-Versand nicht eingerichtet ist
+      throw{code:'zu'}}
+  }catch(e){
+    const M={limit_mail:'Heute sind keine weiteren Berichte möglich. Morgen geht es weiter.',mail:'Der Bericht ist fertig, liess sich aber nicht an Ihre Adresse schicken. Prüfen Sie die E-Mail-Adresse und starten Sie nochmals.',adresse:'Die E-Mail-Adresse ist ungültig. Bitte prüfen Sie sie und starten Sie nochmals.',kontrolle_voll:'Im Moment warten zu viele Berichte auf die Kontrolle. Bitte versuchen Sie es in ein paar Tagen nochmals.',wunsch:'Aus Ihrer Beschreibung und Ihren Bildern liess sich nichts Prüfbares ableiten. Beschreiben Sie Ihr Vorhaben etwas genauer und starten Sie nochmals.',zu:'Die Prüfung ist noch nicht geöffnet. Bitte schauen Sie in ein paar Tagen wieder vorbei.',limit:'Sie haben die Gratis-Prüfungen für heute aufgebraucht. Morgen geht es weiter.',voll:'Für heute sind alle Gratis-Prüfungen vergeben. Bitte versuchen Sie es morgen nochmals.',gross:`«${e?.name}» ist zu gross. Bitte laden Sie das Original-PDF oder ein kleineres Foto hoch.`,netz:'Die Verbindung ist abgebrochen. Prüfen Sie Ihre Internetverbindung und starten Sie nochmals.',read:`«${e?.name}» lässt sich nicht lesen. Laden Sie die Datei neu hoch oder nehmen Sie ein PDF ohne Passwort.`,scan:`«${e?.name}» ist ein Scan ohne lesbaren Text. Bitte laden Sie das Original-PDF hoch.`,rate_limited:'Im Moment sind zu viele Anfragen offen. Bitte versuchen Sie es in ein paar Minuten nochmals.'};
+    rep.textContent='';rep.append(node('h3','','Die Prüfung wurde nicht abgeschlossen'),node('p','warn',M[e?.code]||'Unsere Software hat kein verwertbares Ergebnis geliefert. Bitte starten Sie die Prüfung nochmals.'));
+  }finally{busy=false;runB.disabled=demoB.disabled=false;lenis?.resize();rep.focus({preventScroll:true});glide(rep)}
+}
+ord.addEventListener('submit',e=>{e.preventDefault();const m=list.length<2?'Für einen Vergleich braucht es mindestens 2 Offerten.':!/^[1-9]\d{3}$/.test($('#plz').value)?'Bitte geben Sie eine vierstellige PLZ ein.':$('#bj').value&&!/^1[5-9]\d\d$|^20\d\d$/.test($('#bj').value)?'Bitte geben Sie das Baujahr vierstellig ein.':wt.value.trim()&&wt.value.trim().length<10?'Bitte beschreiben Sie Ihr Vorhaben etwas genauer oder lassen Sie das Feld leer.':!/^\S+@\S+\.\S{2,}$/.test($('#kmail').value.trim())?'Bitte geben Sie Ihre E-Mail-Adresse ein. Dorthin schicken wir den Bericht.':!$('#same').checked?'Bitte bestätigen Sie, dass alle Offerten die gleiche Ausführung betreffen.':!$('#ok').checked?'Bitte willigen Sie ein, dass unsere Software und bei Bedarf Imhof Solutions Ihre Unterlagen auswerten dürfen.':!$('#opt').checked?'Für die Gratis-Prüfung brauchen wir Ihre Zustimmung, das Prüfergebnis zur Verbesserung der Software zu verwenden.':!$('#agb').checked?'Bitte stimmen Sie den AGB und den Nutzungsbedingungen zu.':'';
+  if(m){const w=wt.value.trim(),f=list.length<2?$('#slots button:last-child'):!/^[1-9]\d{3}$/.test($('#plz').value)?$('#plz'):$('#bj').value&&!/^1[5-9]\d\d$|^20\d\d$/.test($('#bj').value)?$('#bj'):w&&w.length<10?wt:!/^\S+@\S+\.\S{2,}$/.test($('#kmail').value.trim())?$('#kmail'):['#same','#ok','#opt','#agb'].map($).find(c=>!c.checked);
+    say(m);if(f){const d=f.closest('details');if(d)d.open=true;const om=$('#omsg');(f.closest('.ck')||f.closest('.slots')||f.closest('label')||f).after(om);if(f.matches('input,textarea')){f.setAttribute('aria-invalid','true');f.setAttribute('aria-describedby','omsg');f.addEventListener('input',()=>{f.removeAttribute('aria-invalid');f.removeAttribute('aria-describedby');say('')},{once:true})}f.focus({preventScroll:true});f.scrollIntoView({block:'center',behavior:reduced?'auto':'smooth'})}return}
+  $('#run').parentNode.append($('#omsg'));check()});
+demoB.addEventListener('click',muster);$('#mzeig').addEventListener('click',muster);
+fetch('/api/status').then(r=>r.json()).then(x=>{STAT=x;const test=new URLSearchParams(location.search).has('test'),b=$('#beta');if(!x.offen&&!test){b.textContent='Die Prüfung ist noch nicht für alle geöffnet. Den vollständigen Musterbericht können Sie schon ansehen.';b.hidden=false}}).catch(()=>{});
+/* ---------- Auszug je Gewerk ---------- */
+fetch('auszug.json?v=2').then(r=>r.json()).then(X=>{const g=$('#agw'),W={E:'enthalten',U:'unklar',F:'fehlt'},el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+  const zeige=()=>{const n=g.value,o=X[n],f=o.z.filter(z=>z[2]!=='E');$('#avor').textContent=o.v;
+    $('#azeilen').replaceChildren(...o.z.map(([p,,...z])=>{const r=el('tr');r.setAttribute('role','row');r.append(el('td','',p),...[0,2].map(i=>{const d=el('td');d.append(el('span','st '+z[i],W[z[i]]));if(z[i+1])d.append(el('small','','«'+z[i+1]+'»'));return d}));[...r.children].forEach(d=>d.setAttribute('role','cell'));return r}));
+    $('#afrage').textContent='Rückfragen an Betrieb A: '+f.map(z=>z[1]).join(' ');$('#apick').textContent=n+': Offerten prüfen';
+    $('#ahin').textContent=`Musterbeispiel, von uns zusammengestellt. Der Bericht prüft bei diesem Gewerk ${o.n} Punkte, hier sehen Sie ${o.z.length} davon.`;lenis?.resize()};
+  Object.keys(X).forEach(n=>g.add(new Option(n)));g.value='Fenster';g.addEventListener('change',zeige);$('#apick').onclick=()=>{$('#gewerk').value=g.value;fragenZeigen();glide($('#pruefen'))};$('#auszug').hidden=false;zeige()}).catch(()=>{});
+slots();fotoZeigen();zaehl();$('#gewerk').addEventListener('change',fragenZeigen);fetch('fragen.json?v=3').then(r=>r.json()).then(x=>{FRAGEN=x;fragenZeigen()}).catch(()=>{});
+
+/* ---------- Wortmarke auf Breite ---------- */
+const fit=()=>{};new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('#fit').classList.add('zu');o.disconnect()}},{threshold:.5}).observe($('#fit'));
+fit();addEventListener('resize',fit);document.fonts?.ready.then(()=>{fit();measure()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script src="lib/sprache.js?v=3"></script>
+</body>
+</html>
